@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豫膳煌 · 新媒体追踪大屏</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23D8422F'/><text y='72' x='50' text-anchor='middle' font-size='56' fill='%23F5D18B' font-family='sans-serif'>豫</text></svg>">
+<style>
+  :root{
+    --bg:#080a10;
+    --panel:rgba(20,24,34,.78);
+    --panel-2:rgba(28,33,45,.72);
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(232,180,90,.28);
+    --gold:#E8B45A;
+    --gold-2:#F5D18B;
+    --red:#D8422F;
+    --green:#3DD68C;
+    --text:#EDEFF3;
+    --muted:#8A93A4;
+    --dim:#5C6678;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(1200px 620px at 12% -10%, rgba(216,66,47,.18), transparent 60%),
+      radial-gradient(1000px 520px at 92% 0%, rgba(232,180,90,.12), transparent 62%),
+      radial-gradient(900px 700px at 50% 120%, rgba(216,66,47,.08), transparent 65%),
+      var(--bg);
+    color:var(--text);
+    font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding:22px 26px 30px;
+    min-height:100%;
+    overflow-x:hidden;
+  }
+  .acc,.card,.eval-panel,.kpi,section{min-width:0}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+  /* ---------- 顶部 ---------- */
+  header{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#E2543C,#A81E16);
+    box-shadow:0 0 24px rgba(216,66,47,.42), inset 0 1px 0 rgba(255,255,255,.25);
+    font-size:25px;font-weight:700;color:#FBEFD8;
+  }
+  .brand-text h1{
+    font-size:25px;letter-spacing:.06em;font-weight:800;line-height:1.15;
+    background:linear-gradient(92deg,#FFF3DC,var(--gold) 55%,#C98A34);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .brand-text .sub{font-size:12px;color:var(--muted);letter-spacing:.26em;margin-top:3px}
+  header .spacer{flex:1}
+  .clock{text-align:right}
+  .clock .t{font-size:26px;font-weight:700;letter-spacing:.04em;line-height:1.1}
+  .clock .d{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.05em}
+  .status{
+    display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);
+    background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:8px 14px;
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);flex:none}
+  .dot.warn{background:#F0A32E;box-shadow:0 0 10px #F0A32E}
+  .dot.bad{background:var(--red);box-shadow:0 0 10px var(--red)}
+  .dot.live{background:var(--green);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+
+  .banner{
+    display:none;margin-top:14px;padding:10px 16px;border-radius:11px;font-size:13px;
+    background:rgba(240,163,46,.1);border:1px solid rgba(240,163,46,.35);color:#F7C877;
+  }
+  .banner.show{display:block}
+
+  /* ---------- 指标条 ---------- */
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}
+  .kpi{
+    background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 18px;
+    position:relative;overflow:hidden;
+  }
+  .kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold),transparent)}
+  .kpi .label{font-size:12.5px;color:var(--muted);letter-spacing:.08em}
+  .kpi .val{font-size:27px;font-weight:800;margin-top:6px;letter-spacing:.01em}
+  .kpi .val small{font-size:13px;color:var(--muted);font-weight:500;margin-left:5px;letter-spacing:0}
+  .kpi.hot::after{background:linear-gradient(var(--red),transparent)}
+  .kpi.hot .val{color:#FF8A6E}
+
+  /* ---------- 主体 ---------- */
+  .main{display:grid;grid-template-columns:minmax(0,2.05fr) minmax(320px,1fr);gap:16px;margin-top:16px}
+  .section-head{display:flex;align-items:baseline;gap:10px;margin-bottom:11px}
+  .section-head h2{font-size:15px;font-weight:700;letter-spacing:.1em}
+  .section-head .en{font-size:10.5px;color:var(--dim);letter-spacing:.2em;text-transform:uppercase}
+  .section-head .note{font-size:11.5px;color:var(--dim);margin-left:auto}
+
+  .accounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .acc{
+    background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 16px 13px;
+    transition:border-color .2s, transform .2s;position:relative;overflow:hidden;
+  }
+  .acc:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .acc.on-live{border-color:rgba(61,214,140,.38);box-shadow:0 0 0 1px rgba(61,214,140,.12), 0 10px 30px -18px rgba(61,214,140,.6)}
+  .acc-top{display:flex;align-items:center;gap:11px}
+  .avatar{
+    width:40px;height:40px;border-radius:11px;flex:none;display:grid;place-items:center;
+    font-size:17px;font-weight:700;color:#FFF0D4;
+    background:linear-gradient(145deg,#C8452F,#7E1B14);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+  }
+  .acc-name{font-size:14.5px;font-weight:700;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .acc-handle{font-size:11px;color:var(--dim);margin-top:3px;letter-spacing:.04em}
+  .badge{
+    margin-left:auto;flex:none;font-size:11px;padding:4px 9px;border-radius:999px;letter-spacing:.06em;
+    border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.03);
+  }
+  .badge.live{color:#0A1A12;background:var(--green);border-color:var(--green);font-weight:700}
+  .badge.off{color:var(--dim)}
+  .badge.new{color:#0A1A12;background:var(--gold);border-color:var(--gold);font-weight:700}
+
+  .acc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+  .acc-stats div{text-align:center}
+  .acc-stats .k{font-size:10.5px;color:var(--dim);letter-spacing:.08em}
+  .acc-stats .v{font-size:17px;font-weight:700;margin-top:3px}
+
+  .spark{display:flex;align-items:flex-end;gap:3px;height:26px;margin-top:13px}
+  .spark i{flex:1;border-radius:2px 2px 1px 1px;background:linear-gradient(180deg,rgba(232,180,90,.95),rgba(232,180,90,.22));min-height:2px}
+  .spark i.zero{background:rgba(255,255,255,.07)}
+  .acc-foot{display:flex;justify-content:space-between;font-size:11px;color:var(--dim);margin-top:7px;letter-spacing:.03em}
+
+  /* ---------- 直播 ---------- */
+  .live-panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 16px;display:flex;flex-direction:column;gap:11px;min-height:170px}
+  .live-item{
+    display:flex;gap:11px;align-items:flex-start;padding:10px;border-radius:11px;
+    background:linear-gradient(100deg,rgba(61,214,140,.1),rgba(61,214,140,.02));
+    border:1px solid rgba(61,214,140,.22);
+  }
+  .live-thumb{
+    width:56px;height:42px;border-radius:8px;flex:none;display:grid;place-items:center;
+    background:linear-gradient(140deg,#1F3A2C,#0E1F17);color:#7BE8B0;font-size:10px;font-weight:700;letter-spacing:.1em;
+    border:1px solid rgba(61,214,140,.3);
+  }
+  .live-info{min-width:0;flex:1}
+  .live-title{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .live-meta{font-size:11px;color:#7BE8B0;margin-top:5px;display:flex;gap:10px;flex-wrap:wrap}
+  .live-meta b{font-weight:700}
+  .empty{
+    flex:1;display:grid;place-items:center;color:var(--dim);font-size:12.5px;letter-spacing:.06em;
+    border:1px dashed var(--line);border-radius:11px;padding:20px 10px;text-align:center;line-height:1.9;
+  }
+
+  /* ---------- 发布节奏 ---------- */
+  .rhythm{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 16px;margin-top:14px}
+  .days{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+  .day{display:flex;align-items:center;gap:10px;font-size:11.5px;color:var(--muted)}
+  .day .lbl{width:46px;flex:none;letter-spacing:.03em}
+  .day .bar{flex:1;height:9px;border-radius:5px;background:rgba(255,255,255,.05);overflow:hidden}
+  .day .bar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,rgba(216,66,47,.9),rgba(232,180,90,.95));transition:width .6s ease}
+  .day .n{width:26px;text-align:right;flex:none;color:var(--text);font-weight:600}
+
+  /* ---------- 作品墙 ---------- */
+  .wall{margin-top:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:13px}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    display:flex;flex-direction:column;transition:transform .2s,border-color .2s;text-decoration:none;color:inherit;
+  }
+  .card:hover{transform:translateY(-3px);border-color:var(--line-strong)}
+  .cover{
+    position:relative;aspect-ratio:16/9;display:grid;place-items:center;padding:14px 16px;
+    background:linear-gradient(150deg,#2A1410,#14171F 62%);
+    border-bottom:1px solid var(--line);
+  }
+  .cover .txt{
+    font-size:13px;line-height:1.55;font-weight:600;color:#F3E7D2;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+    text-shadow:0 1px 12px rgba(0,0,0,.7);text-align:center;
+  }
+  .cover .tag{position:absolute;top:8px;left:8px;font-size:10px;padding:3px 7px;border-radius:5px;letter-spacing:.08em;font-weight:700}
+  .tag.new{background:var(--red);color:#FFF1E8;box-shadow:0 0 14px rgba(216,66,47,.7)}
+  .tag.live{background:var(--green);color:#08281A}
+  .card-body{padding:11px 13px 12px}
+  .card-acc{font-size:11px;color:var(--gold);letter-spacing:.05em;display:flex;align-items:center;gap:6px}
+  .card-acc span.who{color:var(--muted)}
+  .card-title{
+    font-size:12.8px;line-height:1.5;margin-top:7px;font-weight:600;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:38px;
+  }
+  .metrics{display:flex;gap:12px;margin-top:10px;font-size:11.5px;color:var(--muted)}
+  .metrics b{color:var(--text);font-weight:600}
+  .metrics .ago{margin-left:auto;color:var(--dim)}
+
+  /* ---------- 评价区 ---------- */
+  .eval-wrap{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(290px,1fr);gap:16px;margin-top:20px}
+  .eval-panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px 16px;display:flex;flex-direction:column}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+  .chip{
+    font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);
+    color:var(--muted);background:rgba(255,255,255,.03);cursor:pointer;user-select:none;
+    transition:all .18s;letter-spacing:.03em;
+  }
+  .chip:hover{border-color:rgba(255,255,255,.2);color:var(--text)}
+  .chip.active{background:rgba(232,180,90,.15);border-color:var(--line-strong);color:var(--gold-2)}
+  .chip b{font-weight:700;margin-left:5px;font-variant-numeric:tabular-nums}
+  .cmt-list{max-height:430px;overflow:auto;padding-right:4px;margin-top:2px;
+    -webkit-mask-image:linear-gradient(180deg,#000 92%,transparent 100%);
+    mask-image:linear-gradient(180deg,#000 92%,transparent 100%);}
+  .cmt-list::-webkit-scrollbar{width:5px}
+  .cmt-list::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:3px}
+  .cmt{display:flex;gap:10px;padding:11px 2px;border-bottom:1px dashed rgba(255,255,255,.06)}
+  .cmt:last-child{border-bottom:none}
+  .cmt-av{
+    width:30px;height:30px;border-radius:9px;flex:none;display:grid;place-items:center;
+    font-size:13px;font-weight:700;color:#D7DEEA;background:linear-gradient(145deg,#333B4C,#1E2431);
+    border:1px solid rgba(255,255,255,.07);
+  }
+  .cmt-main{min-width:0;flex:1}
+  .cmt-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cmt-user{font-size:12px;color:#C4CCDA;font-weight:600}
+  .cmt-text{font-size:13px;line-height:1.6;margin-top:4px;color:#E8EBF1;word-break:break-word}
+  .cmt-foot{display:flex;gap:10px;font-size:11px;color:var(--dim);margin-top:6px;flex-wrap:wrap;align-items:center}
+  .cmt-foot .sep{color:#333A49}
+  .tagx{font-size:10.5px;padding:2px 7px;border-radius:5px;font-weight:700;letter-spacing:.03em;flex:none}
+  .tagx.join{background:rgba(232,180,90,.16);color:var(--gold-2);border:1px solid rgba(232,180,90,.32)}
+  .tagx.bad{background:rgba(216,66,47,.16);color:#FF9C86;border:1px solid rgba(216,66,47,.38)}
+  .tagx.price{background:rgba(110,150,255,.14);color:#9DB8FF;border:1px solid rgba(110,150,255,.32)}
+  .tagx.good{background:rgba(61,214,140,.12);color:#7BE8B0;border:1px solid rgba(61,214,140,.28)}
+  .tagx.other{background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--line)}
+  .side-block{margin-top:14px}
+  .side-block:first-of-type{margin-top:2px}
+  .side-title{font-size:11.5px;color:var(--dim);letter-spacing:.12em;margin-bottom:9px}
+  .stat-row{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--line);margin-bottom:7px}
+  .stat-row .n{font-size:19px;font-weight:800}
+  .stat-row .k{font-size:12px;color:var(--muted)}
+  .stat-row.alert{border-color:rgba(216,66,47,.3);background:rgba(216,66,47,.07)}
+  .stat-row.alert .n{color:#FF9C86}
+  .stat-row.gold{border-color:rgba(232,180,90,.28);background:rgba(232,180,90,.07)}
+  .stat-row.gold .n{color:var(--gold-2)}
+  .kw{display:flex;flex-wrap:wrap;gap:7px}
+  .kw span{
+    font-size:11.5px;padding:4px 9px;border-radius:7px;color:#B9C2D2;
+    background:rgba(255,255,255,.045);border:1px solid var(--line);
+  }
+  .kw span b{color:var(--gold);font-weight:700;margin-left:4px}
+
+  footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);letter-spacing:.03em}
+  footer .k{color:var(--muted)}
+
+  @media (max-width:1180px){
+    .main{grid-template-columns:1fr}
+    .eval-wrap{grid-template-columns:1fr}
+    .kpis{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:680px){
+    body{padding:16px 14px 24px}
+    .accounts{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr 1fr}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .brand-text h1{font-size:20px}
+    .clock .t{font-size:21px}
+    .cmt-list{max-height:none}
+  }
+  @media (max-width:440px){ .cards{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">豫</div>
+    <div class="brand-text">
+      <h1>豫膳煌 · 新媒体追踪大屏</h1>
+      <div class="sub">DOUYIN MONITOR</div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <div class="status"><span class="dot" id="dot"></span><span id="statusText">正在读取数据…</span></div>
+  <div class="clock">
+    <div class="t num" id="clock">--:--:--</div>
+    <div class="d" id="today">--</div>
+  </div>
+</header>
+
+<div class="banner" id="banner"></div>
+
+<div class="kpis">
+  <div class="kpi">
+    <div class="label">矩阵总粉丝</div>
+    <div class="val num" id="kpiFans">--</div>
+  </div>
+  <div class="kpi hot">
+    <div class="label">今日新增作品</div>
+    <div class="val num" id="kpiToday">--</div>
+  </div>
+  <div class="kpi">
+    <div class="label">正在直播</div>
+    <div class="val num" id="kpiLive">--</div>
+  </div>
+  <div class="kpi">
+    <div class="label">近 7 日更新</div>
+    <div class="val num" id="kpiWeek">--</div>
+  </div>
+  <div class="kpi hot">
+    <div class="label">今日新评价</div>
+    <div class="val num" id="kpiCmt">--</div>
+  </div>
+  <div class="kpi">
+    <div class="label">待跟进线索</div>
+    <div class="val num" id="kpiLead">--</div>
+  </div>
+</div>
+
+<div class="main">
+  <section>
+    <div class="section-head">
+      <h2>账号矩阵</h2><span class="en">Accounts</span>
+      <span class="note" id="accCount"></span>
+    </div>
+    <div class="accounts" id="accounts"></div>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>直播动态</h2><span class="en">Live</span></div>
+    <div class="live-panel" id="livePanel"></div>
+
+    <div class="rhythm">
+      <div class="section-head" style="margin-bottom:8px"><h2 style="font-size:13.5px">近 7 日发布节奏</h2><span class="en">Week</span></div>
+      <div class="days" id="rhythm"></div>
+    </div>
+  </section>
+</div>
+
+<section class="eval-wrap">
+  <div class="eval-panel">
+    <div class="section-head" style="margin-bottom:9px">
+      <h2>评价内容</h2><span class="en">Comments</span>
+      <span class="note" id="cmtNote"></span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="cmt-list" id="cmtList"></div>
+  </div>
+
+  <div class="eval-panel">
+    <div class="section-head" style="margin-bottom:9px"><h2>口碑概览</h2><span class="en">Overview</span></div>
+
+    <div class="side-block">
+      <div class="side-title">今日新增</div>
+      <div class="stat-row"><span class="k">新增评价</span><span class="n num" id="ovTotal">--</span></div>
+      <div class="stat-row gold"><span class="k">加盟咨询</span><span class="n num" id="ovJoin">--</span></div>
+      <div class="stat-row alert"><span class="k">差评待处理</span><span class="n num" id="ovBad">--</span></div>
+    </div>
+
+    <div class="side-block">
+      <div class="side-title">高频关键词</div>
+      <div class="kw" id="kwBox"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wall">
+  <div class="section-head">
+    <h2>最新作品</h2><span class="en">Latest posts</span>
+    <span class="note" id="wallNote"></span>
+  </div>
+  <div class="cards" id="wall"></div>
+</section>
+
+<footer>
+  <div><span class="k">数据来源：</span><span id="srcText">采集脚本抓取公开主页</span></div>
+  <div><span class="k">更新时间：</span><span id="updText">--</span></div>
+  <div><span class="k">刷新：</span>每 30 秒自动拉取 data.json</div>
+  <div><span class="k">监测：</span>短视频发布 · 直播开播 · 粉丝互动 · 评价内容</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var DATA = null;
+  var REFRESH_MS = 30000;
+  var STALE_MS = 20 * 60 * 1000;   // 超过 20 分钟未更新视为采集异常
+
+  var el = function(id){ return document.getElementById(id); };
+
+  function fmtNum(n){
+    if(n === null || n === undefined || n === "" || isNaN(n)) return "--";
+    n = Number(n);
+    if(n >= 100000000) return (n/100000000).toFixed(1).replace(/\.0$/,"") + "亿";
+    if(n >= 10000) return (n/10000).toFixed(1).replace(/\.0$/,"") + "万";
+    return n.toLocaleString("zh-CN");
+  }
+  function fmtInt(n){
+    if(n === null || n === undefined || isNaN(n)) return "--";
+    return Number(n).toLocaleString("zh-CN");
+  }
+  function pad(n){ return n < 10 ? "0"+n : ""+n; }
+
+  function agoText(iso){
+    if(!iso) return "--";
+    var t = new Date(iso).getTime();
+    if(isNaN(t)) return "--";
+    var d = Date.now() - t;
+    if(d < 0) d = 0;
+    var m = Math.floor(d/60000);
+    if(m < 1) return "刚刚";
+    if(m < 60) return m + " 分钟前";
+    var h = Math.floor(m/60);
+    if(h < 24) return h + " 小时前";
+    var dd = Math.floor(h/24);
+    if(dd < 8) return dd + " 天前";
+    var dt = new Date(t);
+    return (dt.getMonth()+1) + "/" + dt.getDate();
+  }
+
+  function dayKey(d){
+    return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+  }
+  function startOfDay(d){
+    var x = new Date(d); x.setHours(0,0,0,0); return x;
+  }
+
+  // ---------- 时钟 ----------
+  function tick(){
+    var now = new Date();
+    el("clock").textContent = pad(now.getHours()) + ":" + pad(now.getMinutes()) + ":" + pad(now.getSeconds());
+    var wk = ["日","一","二","三","四","五","六"][now.getDay()];
+    el("today").textContent = now.getFullYear() + "年" + (now.getMonth()+1) + "月" + now.getDate() + "日 星期" + wk;
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---------- 数据拉取 ----------
+  function load(){
+    var url = "data.json?t=" + Date.now();
+    fetch(url, {cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function(json){ DATA = json; render(); })
+      .catch(function(err){
+        el("dot").className = "dot bad";
+        el("statusText").textContent = "数据读取失败";
+        if(!DATA) showBanner("没能读到 data.json（" + err.message + "）。请确认文件和 index.html 在同一目录，或刷新重试。");
+      });
+  }
+
+  function showBanner(msg, warn){
+    var b = el("banner");
+    b.textContent = msg;
+    b.className = "banner show";
+    if(warn){ b.style.borderColor = "rgba(240,163,46,.35)"; b.style.color = "#F7C877"; b.style.background="rgba(240,163,46,.1)"; }
+  }
+  function hideBanner(){ el("banner").className = "banner"; }
+
+  // ---------- 渲染 ----------
+  function render(){
+    if(!DATA) return;
+    var accounts = DATA.accounts || [];
+    var allVideos = [];
+
+    accounts.forEach(function(a){
+      (a.videos || []).forEach(function(v){
+        var c = Object.assign({}, v);
+        c._acc = a.name;
+        c._accId = a.id;
+        allVideos.push(c);
+      });
+    });
+    allVideos.sort(function(x,y){ return new Date(y.publish||0) - new Date(x.publish||0); });
+
+    // ---- 顶部状态 ----
+    var upd = DATA.updated_at ? new Date(DATA.updated_at) : null;
+    var isMock = DATA.source === "mock";
+    var stale = isMock ? false : (upd ? (Date.now() - upd.getTime() > STALE_MS) : true);
+    el("updText").textContent = upd ? upd.toLocaleString("zh-CN", {hour12:false}) : "--";
+    el("srcText").textContent = DATA.source === "mock" ? "示例数据（尚未接入采集）"
+                            : DATA.source === "manual" ? "手动录入"
+                            : "采集脚本抓取公开主页";
+
+    if(isMock){
+      el("dot").className = "dot warn";
+      el("statusText").textContent = "示例数据 · 未接入采集";
+      showBanner("这是示例数据，用来先看大屏长什么样。填写显示名和账号后，采集脚本跑起来就会自动换成真实数据。");
+    }else if(stale){
+      el("dot").className = "dot warn";
+      el("statusText").textContent = upd ? "数据 " + agoText(DATA.updated_at) + " 更新" : "等待采集";
+      var mins = upd ? Math.floor((Date.now() - upd.getTime())/60000) : 0;
+      showBanner("数据已 " + mins + " 分钟没有更新，采集脚本可能没在跑。大屏显示的是最后一次成功抓到的内容。");
+    }else{
+      var liveCount = accounts.filter(function(a){ return a.live && a.live.on; }).length;
+      el("dot").className = "dot" + (liveCount ? " live" : "");
+      el("statusText").textContent = liveCount ? (liveCount + " 个账号正在直播") : "数据正常，更新于 " + agoText(DATA.updated_at);
+      hideBanner();
+    }
+
+    // ---- KPI ----
+    var fans = accounts.reduce(function(s,a){ return s + (Number(a.followers)||0); }, 0);
+    var today0 = startOfDay(new Date()).getTime();
+    var todayNew = allVideos.filter(function(v){
+      var t = new Date(v.publish || 0).getTime();
+      return t >= today0 && t <= Date.now() + 3600000;
+    }).length;
+    var liveNum = accounts.filter(function(a){ return a.live && a.live.on; }).length;
+    var week0 = startOfDay(new Date(Date.now() - 6*86400000)).getTime();
+    var weekNew = allVideos.filter(function(v){
+      var t = new Date(v.publish || 0).getTime();
+      return t >= week0;
+    }).length;
+
+    el("kpiFans").innerHTML = fmtNum(fans) + '<small>人</small>';
+    el("kpiToday").innerHTML = fmtInt(todayNew) + '<small>条</small>';
+    el("kpiLive").innerHTML = fmtInt(liveNum) + '<small>个</small>';
+    el("kpiWeek").innerHTML = fmtInt(weekNew) + '<small>条</small>';
+    el("accCount").textContent = accounts.length + " 个账号";
+    el("wallNote").textContent = "共 " + allVideos.length + " 条 · 按发布时间排序";
+
+    // ---- 账号卡片 ----
+    var days = [];
+    for(var i = 6; i >= 0; i--){
+      var d = startOfDay(new Date(Date.now() - i*86400000));
+      days.push({key: dayKey(d), label: (d.getMonth()+1) + "/" + d.getDate(), count: 0, ts: d.getTime()});
+    }
+
+    var html = accounts.map(function(a){
+      var vids = (a.videos || []).slice().sort(function(x,y){ return new Date(y.publish||0) - new Date(x.publish||0); });
+      var latest = vids[0] ? vids[0].publish : null;
+      var isLive = !!(a.live && a.live.on);
+      var hasNew = latest && (Date.now() - new Date(latest).getTime() < 24*3600000);
+
+      // 该账号近 7 日每天发布数
+      var per = days.map(function(d){
+        return vids.filter(function(v){
+          var t = new Date(v.publish || 0);
+          return dayKey(t) === d.key;
+        }).length;
+      });
+      var max = Math.max.apply(null, per.concat([1]));
+      var bars = per.map(function(n){
+        var h = n === 0 ? 2 : Math.max(4, Math.round(n / max * 26));
+        return '<i class="' + (n === 0 ? "zero" : "") + '" style="height:' + h + 'px" title="' + n + ' 条"></i>';
+      }).join("");
+
+      // 全局发布节奏累加
+      per.forEach(function(n, idx){ days[idx].count += n; });
+
+      var nameInitial = (a.avatar || a.name || "豫").toString().slice(0,1);
+
+      return ''
+        + '<div class="acc' + (isLive ? " on-live" : "") + '">'
+        +   '<div class="acc-top">'
+        +     '<div class="avatar">' + esc(nameInitial) + '</div>'
+        +     '<div style="min-width:0">'
+        +       '<div class="acc-name">' + esc(a.name || "未命名账号") + '</div>'
+        +       '<div class="acc-handle">' + esc(a.handle || "抖音号待填") + '</div>'
+        +     '</div>'
+        +     (isLive ? '<div class="badge live">直播中</div>'
+                 : hasNew ? '<div class="badge new">今日已更</div>'
+                 : '<div class="badge off">未开播</div>')
+        +   '</div>'
+        +   '<div class="acc-stats">'
+        +     '<div><div class="k">粉丝</div><div class="v num">' + fmtNum(a.followers) + '</div></div>'
+        +     '<div><div class="k">作品</div><div class="v num">' + fmtInt(a.works) + '</div></div>'
+        +     '<div><div class="k">获赞</div><div class="v num">' + fmtNum(a.likes) + '</div></div>'
+        +   '</div>'
+        +   '<div class="spark">' + bars + '</div>'
+        +   '<div class="acc-foot"><span>近 7 日发布</span><span>最近更新 ' + agoText(latest) + '</span></div>'
+        + '</div>';
+    }).join("");
+    el("accounts").innerHTML = html || '<div class="empty">还没有账号，请在 accounts.json 里填上</div>';
+
+    // ---- 直播 ----
+    var lives = accounts.filter(function(a){ return a.live && a.live.on; });
+    el("livePanel").innerHTML = lives.length ? lives.map(function(a){
+      var L = a.live || {};
+      return ''
+        + '<div class="live-item">'
+        +   '<div class="live-thumb">LIVE</div>'
+        +   '<div class="live-info">'
+        +     '<div class="live-title">' + esc(L.title || (a.name + " 正在直播")) + '</div>'
+        +     '<div class="live-meta">'
+        +       '<span>' + esc(a.name) + '</span>'
+        +       (L.viewers ? '<span>在线 <b class="num">' + fmtNum(L.viewers) + '</b></span>' : '')
+        +       (L.started ? '<span>开播 ' + agoText(L.started) + '</span>' : '')
+        +     '</div>'
+        +   '</div>'
+        + '</div>';
+    }).join("") : '<div class="empty">当前没有账号在直播<br><span style="color:#3D4557;font-size:11.5px">开播后 1–5 分钟内会自动出现在这里</span></div>';
+
+    // ---- 近 7 日节奏 ----
+    var dmax = Math.max.apply(null, days.map(function(d){ return d.count; }).concat([1]));
+    el("rhythm").innerHTML = days.map(function(d){
+      var w = Math.round(d.count / dmax * 100);
+      return '<div class="day"><span class="lbl">' + d.label + '</span>'
+           + '<span class="bar"><i style="width:' + (d.count ? Math.max(6,w) : 0) + '%"></i></span>'
+           + '<span class="n num">' + d.count + '</span></div>';
+    }).join("");
+
+    // ---- 评价内容 ----
+    var allComments = [];
+    accounts.forEach(function(a){
+      var list = a.comments || [];
+      (a.videos || []).forEach(function(v){
+        if(v.comments && v.comments.length) list = list.concat(v.comments.map(function(c){
+          var x = Object.assign({}, c);
+          if(!x.video_title) x.video_title = v.title;
+          if(!x.url) x.url = v.url;
+          return x;
+        }));
+      });
+      list.forEach(function(c){
+        var o = Object.assign({}, c);
+        o._acc = a.name;
+        o._tag = classify(o.text || "");
+        allComments.push(o);
+      });
+    });
+    allComments.sort(function(x,y){ return new Date(y.time||0) - new Date(x.time||0); });
+    CMT = allComments;
+    renderEval();
+
+    // ---- 作品墙 ----
+    var top = allVideos.slice(0, 12);
+    el("wall").innerHTML = top.map(function(v){
+      var t = new Date(v.publish || 0).getTime();
+      var isNew = (Date.now() - t) < 24*3600000;
+      var tag = v.is_live ? '<span class="tag live">直播回放</span>'
+              : isNew ? '<span class="tag new">NEW</span>' : '';
+      var inner = ''
+        + '<div class="cover">' + tag + '<div class="txt">' + esc(v.title || "（无标题）") + '</div></div>'
+        + '<div class="card-body">'
+        +   '<div class="card-acc">' + esc(v._acc) + '</div>'
+        +   '<div class="card-title">' + esc(v.title || "（无标题）") + '</div>'
+        +   '<div class="metrics">'
+        +     '<span>赞 <b class="num">' + fmtNum(v.digg) + '</b></span>'
+        +     '<span>评 <b class="num">' + fmtNum(v.comment) + '</b></span>'
+        +     '<span>转 <b class="num">' + fmtNum(v.share) + '</b></span>'
+        +     '<span class="ago">' + agoText(v.publish) + '</span>'
+        +   '</div>'
+        + '</div>';
+      return v.url
+        ? '<a class="card" href="' + esc(v.url) + '" target="_blank" rel="noopener">' + inner + '</a>'
+        : '<div class="card">' + inner + '</div>';
+    }).join("") || '<div class="empty" style="grid-column:1/-1">暂无作品数据</div>';
+  }
+
+  // ---------- 评价分类与渲染 ----------
+  var CMT = [];
+  var cmtFilter = "all";
+
+  var CMT_KW = {
+    join:  ["加盟","怎么开","投资","培训","学费","合作","代理","开一家","门面","县城","区域保护","想开","创业","学个"],
+    bad:   ["难吃","不好吃","太咸","太淡","有点咸","有点凉","太油","拉肚子","卫生","服务差","态度","失望","骗","不新鲜","凉了","太稀","排队太久","等太久","坑","退钱","投诉"],
+    price: ["多少钱","太贵","好贵","贵","便宜","性价比","涨价","涨到","几块","价格"],
+    good:  ["好吃","香","正宗","常来","推荐","实惠","一绝","够足","满意","不错","值得","好喝","给力"]
+  };
+  var TAG_META = {
+    join:  {label:"加盟咨询", cls:"join"},
+    bad:   {label:"差评",     cls:"bad"},
+    price: {label:"价格",     cls:"price"},
+    good:  {label:"好评",     cls:"good"},
+    other: {label:"其他",     cls:"other"}
+  };
+
+  function classify(text){
+    var t = String(text || "")
+      .replace(/不贵/g, "实惠")
+      .replace(/不难吃/g, "好吃")
+      .replace(/不辣/g, "");
+    var order = ["join", "bad", "price", "good"];
+    for(var i = 0; i < order.length; i++){
+      var arr = CMT_KW[order[i]];
+      for(var j = 0; j < arr.length; j++){
+        if(t.indexOf(arr[j]) >= 0) return order[i];
+      }
+    }
+    return "other";
+  }
+
+  function renderEval(){
+    var today0 = startOfDay(new Date()).getTime();
+    var isToday = function(c){ return new Date(c.time || 0).getTime() >= today0; };
+
+    var counts = {all: CMT.length, join:0, bad:0, price:0, good:0, other:0};
+    CMT.forEach(function(c){ counts[c._tag] = (counts[c._tag] || 0) + 1; });
+
+    var todayAll = CMT.filter(isToday);
+    var todayJoin = todayAll.filter(function(c){ return c._tag === "join"; }).length;
+    var todayBad = todayAll.filter(function(c){ return c._tag === "bad"; }).length;
+    var allJoin = counts.join || 0;
+
+    el("ovTotal").textContent = todayAll.length;
+    el("ovJoin").textContent = todayJoin;
+    el("ovBad").textContent = todayBad;
+    el("kpiCmt").innerHTML = todayAll.length + '<small>条</small>';
+    el("kpiLead").innerHTML = allJoin + '<small>条</small>';
+    el("cmtNote").textContent = CMT.length ? ("共 " + CMT.length + " 条 · 自动分类") : "";
+
+    var defs = [["all","全部"],["join","加盟咨询"],["bad","差评"],["price","价格"],["good","好评"]];
+    el("chips").innerHTML = defs.map(function(d){
+      return '<div class="chip' + (cmtFilter === d[0] ? " active" : "") + '" data-f="' + d[0] + '">'
+           + d[1] + '<b>' + (counts[d[0]] || 0) + '</b></div>';
+    }).join("");
+
+    var list = cmtFilter === "all" ? CMT : CMT.filter(function(c){ return c._tag === cmtFilter; });
+    var listHtml = list.length ? list.slice(0, 60).map(function(c){
+      var m = TAG_META[c._tag] || TAG_META.other;
+      var name = c.user || "观众";
+      var vt = c.video_title ? ("《" + c.video_title + "》") : "";
+      return ''
+        + '<div class="cmt">'
+        +   '<div class="cmt-av">' + esc(String(name).slice(0,1)) + '</div>'
+        +   '<div class="cmt-main">'
+        +     '<div class="cmt-head"><span class="cmt-user">' + esc(name) + '</span>'
+        +       '<span class="tagx ' + m.cls + '">' + m.label + '</span></div>'
+        +     '<div class="cmt-text">' + esc(c.text || "") + '</div>'
+        +     '<div class="cmt-foot">'
+        +       '<span>' + esc(c._acc || "") + '</span>'
+        +       (vt ? '<span class="sep">·</span><span>' + esc(vt) + '</span>' : '')
+        +       (c.digg ? '<span class="sep">·</span><span>赞 ' + fmtNum(c.digg) + '</span>' : '')
+        +       '<span class="sep">·</span><span>' + agoText(c.time) + '</span>'
+        +     '</div>'
+        +   '</div>'
+        + '</div>';
+    }).join("") : '<div class="empty" style="border:none;padding:34px 10px">这个分类下暂时没有评价</div>';
+
+    var cl = el("cmtList");
+    var keepTop = cl.scrollTop;
+    cl.innerHTML = listHtml;
+    cl.scrollTop = keepTop;
+
+    var KW = ["加盟","牛肉","价格","排队","胡辣汤","油条","呼市","郑州","长垣","廊坊","实惠","好吃","卫生"];
+    var freq = KW.map(function(w){
+      var n = 0;
+      CMT.forEach(function(c){ if((c.text || "").indexOf(w) >= 0) n++; });
+      return {w: w, n: n};
+    }).filter(function(x){ return x.n > 0; })
+      .sort(function(a, b){ return b.n - a.n; })
+      .slice(0, 8);
+
+    el("kwBox").innerHTML = freq.length ? freq.map(function(x){
+      return '<span>' + esc(x.w) + '<b>' + x.n + '</b></span>';
+    }).join("") : '<span style="border:none;background:none;color:var(--dim)">暂无</span>';
+  }
+
+  function esc(s){
+    return String(s == null ? "" : s)
+      .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+      .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  }
+
+  // 每分钟重算一次"X 分钟前"
+  setInterval(function(){ if(DATA) render(); }, 60000);
+
+  el("chips").addEventListener("click", function(e){
+    var t = e.target && e.target.closest ? e.target.closest(".chip") : null;
+    if(!t) return;
+    cmtFilter = t.getAttribute("data-f") || "all";
+    renderEval();
+  });
+
+  load();
+  setInterval(load, REFRESH_MS);
+
+  // 页面重新可见时立即刷新
+  document.addEventListener("visibilitychange", function(){
+    if(!document.hidden) load();
+  });
+})();
+</script>
+</body>
+</html>
