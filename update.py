@@ -147,6 +147,14 @@ def main():
     if not token:
         log("未找到 token，跳过推送（把 token 粘贴到 ~/.yushanhuang-token 后重跑）")
     else:
+        url = f"https://x-access-token:{token}@github.com/{REPO}"
+        # 先与远端对齐：如果之前在网页端手动传过文件，避免推送被拒或误删文件
+        run_git(["fetch", "-q", url, "main:refs/remotes/origin/main"])
+        _, ahead = run_git(["rev-list", "--count", "HEAD..origin/main"])
+        if ahead.strip().isdigit() and int(ahead) > 0:
+            log(f"远端有 {ahead.strip()} 个新提交，先合并（本地数据优先）")
+            run_git(["merge", "-X", "ours", "--no-edit",
+                     "origin/main"])
         run_git(["config", "user.name", "guanzucheng"])
         run_git(["config", "user.email", "18538185621@163.com"])
         run_git(["add", "-A"])
@@ -154,7 +162,6 @@ def main():
         if rc_c != 0 and "nothing to commit" not in out_c:
             log(f"commit 异常: {out_c[-200:]}")
         # token 只出现在本次推送的命令行里，不写进 .git/config
-        url = f"https://x-access-token:{token}@github.com/{REPO}"
         rc_p, out_p = run_git(["push", "-q", url, "main"])
         pushed = rc_p == 0
         log("push 成功" if pushed else f"push 失败: {out_p[-300:]}")
