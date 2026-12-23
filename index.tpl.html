@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>豫膳煌 · 门店口碑大屏</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23D8422F'/><text y='72' x='50' text-anchor='middle' font-size='56' fill='%23F5D18B' font-family='sans-serif'>豫</text></svg>">
+<style>
+  :root{
+    --bg:#080a10;--panel:rgba(20,24,34,.78);--panel-2:rgba(28,33,45,.72);
+    --line:rgba(255,255,255,.08);--line-strong:rgba(232,180,90,.28);
+    --gold:#E8B45A;--gold-2:#F5D18B;--red:#D8422F;--green:#3DD68C;
+    --text:#EDEFF3;--muted:#8A93A4;--dim:#5C6678;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:
+      radial-gradient(1200px 620px at 12% -10%, rgba(216,66,47,.18), transparent 60%),
+      radial-gradient(1000px 520px at 92% 0%, rgba(232,180,90,.12), transparent 62%),
+      radial-gradient(900px 700px at 50% 120%, rgba(216,66,47,.08), transparent 65%),
+      var(--bg);
+    color:var(--text);
+    font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;padding:22px 26px 30px;min-height:100%;overflow-x:hidden;
+  }
+  .card,.st,.kpi,.panel,.cmt,section{min-width:0}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+  header{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-mark{
+    width:46px;height:46px;border-radius:13px;display:grid;place-items:center;
+    background:linear-gradient(150deg,#E2543C,#A81E16);
+    box-shadow:0 0 24px rgba(216,66,47,.42), inset 0 1px 0 rgba(255,255,255,.25);
+    font-size:25px;font-weight:700;color:#FBEFD8;
+  }
+  .brand-text h1{
+    font-size:24px;letter-spacing:.05em;font-weight:800;line-height:1.15;
+    background:linear-gradient(92deg,#FFF3DC,var(--gold) 55%,#C98A34);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .brand-text .sub{font-size:12px;color:var(--muted);letter-spacing:.2em;margin-top:4px}
+  header .spacer{flex:1}
+  .status{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);
+    background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:999px;padding:8px 14px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);flex:none}
+  .dot.warn{background:#F0A32E;box-shadow:0 0 10px #F0A32E}
+  .clock{text-align:right}
+  .clock .t{font-size:25px;font-weight:700;letter-spacing:.04em;line-height:1.1}
+  .clock .d{font-size:12px;color:var(--muted);margin-top:3px;letter-spacing:.05em}
+
+  .kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 18px;position:relative;overflow:hidden}
+  .kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--gold),transparent)}
+  .kpi .label{font-size:12.5px;color:var(--muted);letter-spacing:.08em}
+  .kpi .val{font-size:27px;font-weight:800;margin-top:6px;letter-spacing:.01em}
+  .kpi .val small{font-size:13px;color:var(--muted);font-weight:500;margin-left:5px;letter-spacing:0}
+  .kpi.hot::after{background:linear-gradient(var(--red),transparent)}
+  .kpi.hot .val{color:#FF8A6E}
+  .kpi.good::after{background:linear-gradient(var(--green),transparent)}
+
+  .accs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .ac{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px 15px 12px;position:relative;overflow:hidden}
+  .ac::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(rgba(61,214,140,.9),transparent)}
+  .ac .nm{font-size:12.5px;font-weight:700;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+  .ac .did{font-size:11px;color:var(--dim);margin-top:4px;letter-spacing:.03em}
+  .ac .row{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:11px;text-align:center}
+  .ac .row .k{font-size:10px;color:var(--dim);letter-spacing:.06em}
+  .ac .row .v{font-size:16px;font-weight:700;margin-top:2px}
+  .ac .lk{font-size:11px;color:var(--gold);margin-top:9px;opacity:.92}
+
+  .main{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:16px;margin-top:16px}
+  .section-head{display:flex;align-items:baseline;gap:10px;margin-bottom:11px}
+  .section-head h2{font-size:15px;font-weight:700;letter-spacing:.1em}
+  .section-head .en{font-size:10.5px;color:var(--dim);letter-spacing:.2em;text-transform:uppercase}
+  .section-head .note{font-size:11.5px;color:var(--dim);margin-left:auto}
+
+  .stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .st{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 16px 13px;
+    transition:border-color .2s,transform .2s;position:relative;overflow:hidden}
+  .st:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .st.warn-st{border-color:rgba(216,66,47,.35)}
+  .st-top{display:flex;align-items:flex-start;gap:10px}
+  .st-name{font-size:14.5px;font-weight:700;line-height:1.3}
+  .st-city{font-size:11px;color:var(--dim);margin-top:3px;letter-spacing:.04em}
+  .score{margin-left:auto;text-align:right;flex:none}
+  .score .v{font-size:22px;font-weight:800;line-height:1;letter-spacing:-.01em}
+  .score .v.na{font-size:13px;color:var(--dim);font-weight:600}
+  .score .u{font-size:10px;color:var(--dim);margin-top:3px;letter-spacing:.06em}
+  .bar{height:5px;border-radius:3px;background:rgba(255,255,255,.07);margin-top:11px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#C8452F,var(--gold))}
+  .bar i.good{background:linear-gradient(90deg,#2E9E6B,var(--green))}
+  .st-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+  .st-stats div{text-align:center}
+  .st-stats .k{font-size:10.5px;color:var(--dim);letter-spacing:.08em}
+  .st-stats .v{font-size:16px;font-weight:700;margin-top:3px}
+  .st-stats .v.bad{color:#FF8A6E}
+  .st-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--dim);margin-top:9px;letter-spacing:.03em}
+  .st-tag{color:var(--gold);opacity:.9;font-size:11px;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  .side{display:flex;flex-direction:column;gap:14px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 16px}
+  .panel h3{font-size:13.5px;font-weight:700;letter-spacing:.08em;margin-bottom:13px;display:flex;align-items:baseline;gap:8px}
+  .panel h3 span{font-size:10.5px;color:var(--dim);letter-spacing:.14em;font-weight:400}
+  .radar{display:flex;flex-direction:column;gap:11px}
+  .rd{display:grid;grid-template-columns:96px 1fr 30px;align-items:center;gap:9px;font-size:12px}
+  .rd .lb{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rd .tr{height:7px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden}
+  .rd .tr i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,rgba(216,66,47,.55),#FF7A5C)}
+  .rd .n{text-align:right;font-size:12.5px;font-weight:700;color:#FF9A80}
+
+  .todo{display:flex;flex-direction:column;gap:10px}
+  .td{padding:10px 11px;border-radius:11px;background:rgba(216,66,47,.08);border:1px solid rgba(216,66,47,.24)}
+  .td .m{display:flex;gap:8px;align-items:center;font-size:11px;color:#FF9A80;margin-bottom:5px}
+  .td .m b{font-weight:700}
+  .td p{font-size:12.5px;line-height:1.55;color:#E8DCD8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+  .pend{background:var(--panel-2);border:1px dashed rgba(232,180,90,.3);border-radius:15px;padding:15px 16px}
+  .pend h3{font-size:13.5px;font-weight:700;letter-spacing:.08em;margin-bottom:9px;color:var(--gold-2)}
+  .pend p{font-size:12px;line-height:1.75;color:var(--muted)}
+  .pend code{font-size:11px;color:var(--gold);background:rgba(232,180,90,.1);padding:1px 5px;border-radius:4px}
+
+  .eval-wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:16px;margin-top:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chip{font-size:12px;padding:6px 13px;border-radius:999px;cursor:pointer;user-select:none;
+    border:1px solid var(--line);color:var(--muted);background:rgba(255,255,255,.03);transition:.18s}
+  .chip:hover{border-color:var(--line-strong);color:var(--text)}
+  .chip.on{background:rgba(232,180,90,.16);border-color:rgba(232,180,90,.55);color:var(--gold-2);font-weight:700}
+  .chip i{font-style:normal;opacity:.65;margin-left:5px;font-size:11px}
+  .stream{display:flex;flex-direction:column;gap:9px;max-height:640px;overflow-y:auto;padding-right:6px}
+  .stream::-webkit-scrollbar{width:5px}
+  .stream::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:3px}
+  .cmt{position:relative;padding:11px 13px 11px 15px;border-radius:11px;background:var(--panel-2);border:1px solid var(--line)}
+  .cmt::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:2.5px;border-radius:2px;background:rgba(255,255,255,.14)}
+  .cmt.bad{border-color:rgba(216,66,47,.3);background:rgba(216,66,47,.07)}
+  .cmt.bad::before{background:var(--red);box-shadow:0 0 10px rgba(216,66,47,.8)}
+  .cmt.good::before{background:rgba(61,214,140,.75)}
+  .cmt .m{display:flex;gap:9px;align-items:center;font-size:11px;color:var(--dim);margin-bottom:6px;flex-wrap:wrap}
+  .cmt .m .sn{color:var(--gold);font-weight:600;font-size:11.5px}
+  .cmt .m .likes{color:#FF9A80}
+  .cmt p{font-size:13px;line-height:1.62;color:#DFE3EA}
+  .kw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .kw span{padding:4px 10px;border-radius:7px;font-size:12px;line-height:1.4}
+  .kw span.p{color:#8FE8BC;background:rgba(61,214,140,.1);border:1px solid rgba(61,214,140,.2)}
+  span.mx{color:#C3CAD6;background:rgba(255,255,255,.06);border:1px solid var(--line)}
+  .kw span.n{color:#FFA891;background:rgba(216,66,47,.12);border:1px solid rgba(216,66,47,.26)}
+
+  footer{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);
+    display:flex;gap:22px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);letter-spacing:.03em}
+  footer .k{color:var(--muted)}
+
+  @media (max-width:1080px){
+    .kpis{grid-template-columns:repeat(3,1fr)}
+    .main,.eval-wrap{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    body{padding:16px 14px 24px}
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .stores{grid-template-columns:1fr}
+    .clock .t{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-mark">豫</div>
+    <div class="brand-text">
+      <h1>豫膳煌 · 门店口碑大屏</h1>
+      <div class="sub" id="sub">6 家门店 · 抖音生活服务公开评价</div>
+    </div>
+  </div>
+  <div class="spacer"></div>
+  <div class="status"><span class="dot" id="dot"></span><span id="statusText">数据源正常</span></div>
+  <div class="clock"><div class="t num" id="clock">--:--:--</div><div class="d" id="today"></div></div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="section-head" style="margin-top:20px"><h2>账号矩阵</h2><span class="en">accounts</span><span class="note" id="accNote"></span></div>
+<div class="accs" id="accs"></div>
+
+<div class="main">
+  <div>
+    <div class="section-head"><h2>门店评分榜</h2><span class="en">stores</span><span class="note" id="storeNote"></span></div>
+    <div class="stores" id="stores"></div>
+  </div>
+  <div class="side">
+    <div class="panel">
+      <h3>差评雷达 <span>pain points</span></h3>
+      <div class="radar" id="radar"></div>
+    </div>
+    <div class="panel">
+      <h3>高频词 <span>keywords</span></h3>
+      <div class="kw" id="kw"></div>
+    </div>
+  </div>
+</div>
+
+<div class="eval-wrap">
+  <div>
+    <div class="section-head"><h2>评价原文</h2><span class="en">reviews</span><span class="note" id="cmtNote"></span></div>
+    <div class="chips" id="chips"></div>
+    <div class="stream" id="stream"></div>
+  </div>
+  <div class="side">
+    <div class="panel">
+      <h3>待跟进差评 <span>top liked</span></h3>
+      <div class="todo" id="todo"></div>
+    </div>
+    <div class="pend">
+      <h3>视频明细 / 直播</h3>
+      <p>账号已经接上，作品数、累计获赞每天都能比对，涨了就是发了新片。</p>
+      <p style="margin-top:8px">但<b>逐条视频和直播间状态抓不到</b>：抖音对未登录请求加了签名校验，作品列表接口直接返回 403（ArgusSecurityPlugin）。要看到“今天发的是哪条、现在开没开播”，得用你的登录态 Cookie 或第三方数据平台。</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div><span class="k">数据来源：</span>抖音公开页面 · 门店页（评分/人均/评价原文）+ 账号主页（作品/获赞/关注）</div>
+  <div><span class="k">抓取时点：</span><span id="fetchAt">—</span></div>
+  <div><span class="k">样本：</span><span id="sample">—</span></div>
+  <div><span class="k">说明：</span>评价为平台公开展示内容，抓取时点之后的新评价需下次更新才会出现</div>
+</footer>
+
+<script>
+const DATA = /*__DATA__*/null;
+let CUR = 'all';
+
+const fmt = n => (n===null||n===undefined||isNaN(n)) ? '—' : n;
+const today = new Date('2026-12-23T12:18:00+08:00');
+function daysAgo(ds){
+  const d = new Date(ds+'T00:00:00+08:00');
+  const diff = Math.round((today - d)/86400000);
+  if(diff<=0) return '今天';
+  if(diff===1) return '昨天';
+  if(diff<30) return diff+' 天前';
+  if(diff<365) return Math.round(diff/30)+' 个月前';
+  return Math.round(diff/365)+' 年前';
+}
+function stars(r){ return r===null||r===undefined ? null : r; }
+
+function computeKPI(){
+  const cs = DATA.comments, ss = DATA.stores;
+  const rated = ss.filter(s=>typeof s.rating==='number');
+  const avg = rated.reduce((a,s)=>a+s.rating,0)/rated.length;
+  const good = cs.filter(c=>c.y==='good').length;
+  const bad = cs.length-good;
+  const cities = new Set(ss.map(s=>s.city));
+  return [
+    {label:'监测门店', val:ss.length, unit:'家'},
+    {label:'监测账号', val:(DATA.accounts||[]).length, unit:'个'},
+    {label:'平均评分', val:avg.toFixed(2), unit:'分'},
+    {label:'评价样本', val:cs.length, unit:'条'},
+    {label:'好评率', val:Math.round(good/cs.length*100), unit:'%', cls:'good'},
+    {label:'中差评', val:bad, unit:'条', cls:'hot'}
+  ];
+}
+function renderKPI(){
+  document.getElementById('kpis').innerHTML = computeKPI().map(k=>
+    `<div class="kpi ${k.cls||''}"><div class="label">${k.label}</div>
+     <div class="val num">${k.val}<small>${k.unit}</small></div></div>`).join('');
+}
+
+function renderAccounts(){
+  const accs = (DATA.accounts||[]).slice().sort((a,b)=>b.likes-a.likes);
+  document.getElementById('accs').innerHTML = accs.map(a=>`
+    <div class="ac">
+      <div class="nm">${a.name}</div>
+      <div class="did">抖音号 ${a.douyin_id}</div>
+      <div class="row">
+        <div><div class="k">作品</div><div class="v num">${a.works}</div></div>
+        <div><div class="k">累计获赞</div><div class="v num">${a.likes}</div></div>
+        <div><div class="k">关注</div><div class="v num">${a.following}</div></div>
+      </div>
+      <div class="lk">${a.store}</div>
+    </div>`).join('');
+  const tw = accs.reduce((s,a)=>s+a.works,0), tl = accs.reduce((s,a)=>s+a.likes,0);
+  document.getElementById('accNote').textContent =
+    `按累计获赞排序 · 单条平均 ${tw?Math.round(tl/tw):0} 赞 · 粉丝数平台不公开`;
+}
+
+function renderStores(){
+  const list = [...DATA.stores].sort((a,b)=>{
+    if(a.rating===null) return 1; if(b.rating===null) return -1; return b.rating-a.rating;
+  });
+  document.getElementById('stores').innerHTML = list.map(s=>{
+    const has = typeof s.rating==='number';
+    const pct = has ? (s.rating/5*100) : 0;
+    const barCls = has && s.rating>=4.3 ? 'good' : '';
+    const warn = s.bad>=2 || (has && s.rating<4.0);
+    return `<div class="st ${warn?'warn-st':''}">
+      <div class="st-top">
+        <div>
+          <div class="st-name">${s.name}</div>
+          <div class="st-city">${s.city} · ${s.hours}</div>
+        </div>
+        <div class="score">
+          <div class="v num ${has?'':'na'}">${has? s.rating.toFixed(1) : '暂无评分'}</div>
+          <div class="u">${has?'满分 5.0':'样本不足'}</div>
+        </div>
+      </div>
+      <div class="bar"><i class="${barCls}" style="width:${pct}%"></i></div>
+      <div class="st-stats">
+        <div><div class="k">人均</div><div class="v num">${s.price}元</div></div>
+        <div><div class="k">好评</div><div class="v num">${s.good}</div></div>
+        <div><div class="k">中差评</div><div class="v num ${s.bad?'bad':''}">${s.bad}</div></div>
+      </div>
+      <div class="st-foot">
+        <span class="st-tag">${s.tag||''}</span>
+        <span>最新 ${s.latest.slice(5).replace('-','/')}</span>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('storeNote').textContent = '按评分排序 · 共 '+DATA.stores.length+' 家';
+}
+
+const RADAR = [
+  {lb:'肉少 / 汤稀', keys:['肉少量少','汤稀']},
+  {lb:'饼包口感', keys:['口感']},
+  {lb:'价格与活动', keys:['价格活动']},
+  {lb:'出餐慢 / 排队', keys:['出餐排队']},
+  {lb:'口味差评', keys:['难吃']}
+];
+function renderRadar(){
+  const rows = RADAR.map(r=>{
+    const n = DATA.comments.filter(c=>c.g.some(g=>r.keys.includes(g))).length;
+    return {...r, n};
+  }).sort((a,b)=>b.n-a.n);
+  const max = Math.max(...rows.map(r=>r.n), 1);
+  document.getElementById('radar').innerHTML = rows.map(r=>
+    `<div class="rd"><div class="lb">${r.lb}</div>
+      <div class="tr"><i style="width:${r.n/max*100}%"></i></div>
+      <div class="n num">${r.n}</div></div>`).join('');
+}
+
+function renderTodo(){
+  const bads = DATA.comments.filter(c=>c.y==='bad').sort((a,b)=>b.l-a.l);
+  document.getElementById('todo').innerHTML = bads.map(c=>
+    `<div class="td"><div class="m"><b>${c.sn}</b><span>·</span><span>${c.d.slice(5).replace('-','/')}</span>
+      <span class="likes">👍 ${c.l}</span></div><p>${c.t}</p></div>`).join('');
+}
+
+const CHIPS = [
+  {id:'all', lb:'全部', test:()=>true},
+  {id:'bad', lb:'只看差评', test:c=>c.y==='bad'},
+  {id:'meat', lb:'肉少·汤稀', test:c=>c.g.some(g=>g==='肉少量少'||g==='汤稀')},
+  {id:'taste', lb:'饼包口感', test:c=>c.g.includes('口感')},
+  {id:'price', lb:'价格活动', test:c=>c.g.includes('价格活动')},
+  {id:'svc', lb:'服务环境', test:c=>c.g.some(g=>g==='服务好'||g==='环境干净')},
+  {id:'good', lb:'好评', test:c=>c.y==='good'}
+];
+function renderChips(){
+  const host = document.getElementById('chips');
+  host.innerHTML = CHIPS.map(ch=>{
+    const n = DATA.comments.filter(ch.test).length;
+    return `<div class="chip ${CUR===ch.id?'on':''}" data-id="${ch.id}">${ch.lb}<i>${n}</i></div>`;
+  }).join('');
+  host.querySelectorAll('.chip').forEach(el=>{
+    el.onclick = ()=>{ CUR = el.dataset.id; renderChips(); renderStream(); };
+  });
+}
+function renderStream(){
+  const ch = CHIPS.find(c=>c.id===CUR) || CHIPS[0];
+  const list = DATA.comments.filter(ch.test)
+    .sort((a,b)=> b.d.localeCompare(a.d) || b.l-a.l);
+  document.getElementById('stream').innerHTML = list.map(c=>
+    `<div class="cmt ${c.y}">
+      <div class="m"><span class="sn">${c.sn}</span><span>${c.d.slice(5).replace('-','/')}</span>
+      <span>${daysAgo(c.d)}</span>${c.l?`<span class="likes">👍 ${c.l}</span>`:''}
+      ${c.y==='bad'?'<span style="color:#FF7A5C">中差评</span>':''}</div>
+      <p>${c.t}</p>
+    </div>`).join('');
+  document.getElementById('cmtNote').textContent = `${ch.lb} · ${list.length} 条`;
+}
+
+function renderKW(){
+  const NEG = ['肉少量少','汤稀','价格活动','出餐排队','难吃'];
+  const NEU = ['口感'];
+  const cnt = {};
+  DATA.comments.forEach(c=>c.g.forEach(g=>{ cnt[g]=(cnt[g]||0)+1; }));
+  const rows = Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  const max = rows.length? rows[0][1] : 1;
+  document.getElementById('kw').innerHTML = rows.map(([k,v])=>{
+    const cls = NEU.includes(k)?'mx':(NEG.includes(k)?'n':'p');
+    const size = 11.5 + (v/max)*3.5;
+    return `<span class="${cls}" style="font-size:${size.toFixed(1)}px">${k} ${v}</span>`;
+  }).join('');
+}
+
+function renderMeta(){
+  const m = DATA.meta;
+  const dt = new Date(m.updated_at);
+  const pad = n=>String(n).padStart(2,'0');
+  document.getElementById('fetchAt').textContent =
+    `${dt.getFullYear()}/${pad(dt.getMonth()+1)}/${pad(dt.getDate())} ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+  const good = DATA.comments.filter(c=>c.y==='good').length;
+  document.getElementById('sample').textContent =
+    `${DATA.comments.length} 条（好评 ${good} / 中差评 ${DATA.comments.length-good}）`;
+  document.getElementById('sub').textContent = `${DATA.stores.length} 家门店 · ${(DATA.accounts||[]).length} 个账号 · 抖音公开数据`;
+  document.getElementById('statusText').textContent = '数据源正常 · 抖音生活服务';
+  document.getElementById('today').textContent =
+    `${dt.getFullYear()}年${dt.getMonth()+1}月${dt.getDate()}日 · 抓取时间`;
+}
+
+function tick(){
+  const now = new Date();
+  const pad = n=>String(n).padStart(2,'0');
+  document.getElementById('clock').textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+}
+
+function renderAll(){
+  renderKPI(); renderAccounts(); renderStores(); renderRadar(); renderTodo(); renderChips(); renderStream(); renderKW(); renderMeta();
+}
+
+renderAll(); tick(); setInterval(tick,1000);
+
+if(location.protocol.startsWith('http')){
+  fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{
+    if(d && d.stores && d.stores.length){ Object.assign(DATA, d); renderAll(); }
+  }).catch(()=>{
+    document.getElementById('dot').classList.add('warn');
+    document.getElementById('statusText').textContent = '读取 data.json 失败，显示内置快照';
+  });
+}
+</script>
+</body>
+</html>
