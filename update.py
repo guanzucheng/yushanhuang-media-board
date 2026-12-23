@@ -96,12 +96,48 @@ def wecom_push(webhook, lines):
         log(f"企微推送失败 {type(e).__name__}: {e}")
 
 
+def push_via_api(token, files, message):
+    """GitHub 网页 API 上传（本机 git https 连不上 github.com 时的兜底）"""
+    import base64
+    done = []
+    headers = {"Authorization": f"token {token}",
+               "Accept": "application/vnd.github+json",
+               "User-Agent": "ysh-board"}
+    for path in files:
+        full = os.path.join(BASE, path)
+        if not os.path.exists(full):
+            continue
+        api = ("https://api.github.com/repos/guanzucheng/"
+               f"yushanhuang-media-board/contents/{path}")
+        sha = None
+        try:
+            req = urllib.request.Request(api, headers=headers)
+            with urllib.request.urlopen(req, timeout=20) as r:
+                sha = json.loads(r.read().decode()).get("sha")
+        except Exception:
+            pass
+        body = {"message": message, "branch": "main",
+                "content": base64.b64encode(open(full, "rb").read()).decode()}
+        if sha:
+            body["sha"] = sha
+        try:
+            req = urllib.request.Request(api, data=json.dumps(body).encode(),
+                                         headers=headers, method="PUT")
+            with urllib.request.urlopen(req, timeout=40) as r:
+                log(f"  API 上传 {path} {r.status}")
+            done.append(path)
+        except Exception as e:
+            log(f"  API 上传 {path} 失败 {type(e).__name__}: {e}")
+    return done
+
+
 def main():
     with open(DATA, encoding="utf-8") as f:
         data = json.load(f)
 
     accounts = data.get("accounts", [])
     changes = []
+    status = []
     today = datetime.now().strftime("%Y-%m-%d")
 
     for acc in accounts:
@@ -128,7 +164,17 @@ def main():
             changes.append(f"**{acc.get('store') or acc.get('name')}** 发了 {dw} 条新作品（累计 {new_works} 条）")
         if dl >= 20:
             changes.append(f"**{acc.get('store') or acc.get('name')}** 新增 {dl} 赞（累计 {new_likes}）")
+        status.append((acc.get("store") or acc.get("name"), dw, new_works))
         log(f"{acc.get('name')}: 作品 {old_works}->{new_works}, 赞 {old_likes}->{new_likes}")
+
+    # —— 记录当日快照，供大屏「每日更新榜」对比 ——
+    snap = {"date": today, "at": datetime.now().strftime("%H:%M"),
+            "accounts": {a["id"]: {"works": to_int(a.get("works")),
+                                   "likes": to_int(a.get("likes"))}
+                         for a in accounts if a.get("id")}}
+    hist = [h for h in data.get("history", []) if h.get("date") != today]
+    hist.append(snap)
+    data["history"] = sorted(hist, key=lambda h: h.get("date", ""))[-90:]
 
     data.setdefault("meta", {})["updated_at"] = datetime.now().strftime("%Y-%m-%dT%H:%M:%S+08:00")
     data["meta"]["last_check_date"] = today
@@ -165,6 +211,12 @@ def main():
         rc_p, out_p = run_git(["push", "-q", url, "main"])
         pushed = rc_p == 0
         log("push 成功" if pushed else f"push 失败: {out_p[-300:]}")
+        if not pushed:
+            log("改用 GitHub API 上传 index.html / data.json")
+            done = push_via_api(token, ["index.html", "data.json"],
+                                f"每日数据更新 {today}")
+            pushed = len(done) == 2
+            log("API 上传完成" if pushed else "API 上传未全部成功")
 
     # 企微通知
     webhook = ""
@@ -174,10 +226,15 @@ def main():
     except Exception:
         pass
 
-    if changes:
-        lines = [f"**豫膳煌大屏 · {today} 更新**"] + [f"> {c}" for c in changes]
-    else:
-        lines = [f"**豫膳煌大屏 · {today}**", "> 4 个账号今天没有新作品，数据无变化"]
+    lines = [f"**豫膳煌大屏 · {today}**"]
+    up = [x for x in status if x[1] > 0]
+    if up:
+        lines.append(f"> 今日 {len(up)}/{len(status)} 个账号有新作品")
+        lines += [f"> **{n}** 新作品 +{dw}（累计 {w}）" for n, dw, w in up]
+    if status:
+        idle = [n for n, dw, _ in status if dw <= 0]
+        if idle:
+            lines.append(f"> 未更新 {len(idle)} 家：{'、'.join(idle)}")
     lines.append(f"> [打开大屏](https://guanzucheng.github.io/yushanhuang-media-board/)")
     wecom_push(webhook, lines)
     log("完成")

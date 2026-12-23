@@ -1,7 +1,7 @@
 {
   "meta": {
     "brand": "豫膳煌",
-    "updated_at": "2026-12-23T14:14:30+08:00",
+    "updated_at": "2026-12-23T14:19:34+08:00",
     "source": "抖音生活服务·门店公开页",
     "note": "门店与账号数据来自抖音公开页面（生活服务门店页 + 账号主页），抓取时点见 updated_at；银河君庭店、荣校东路店暂停营业，暂未纳入",
     "last_check_date": "2026-12-23"
@@ -543,6 +543,56 @@
       "works": 36,
       "likes": 343,
       "following": 1000
+    }
+  ],
+  "history": [
+    {
+      "date": "2026-12-22",
+      "at": "10:00",
+      "accounts": {
+        "brand": {
+          "works": 179,
+          "likes": 2053
+        },
+        "hengda": {
+          "works": 70,
+          "likes": 490
+        },
+        "gengyun": {
+          "works": 121,
+          "likes": 2958
+        },
+        "yanjiao": {
+          "works": 92,
+          "likes": 623
+        }
+      }
+    },
+    {
+      "date": "2026-12-23",
+      "at": "14:19",
+      "accounts": {
+        "brand": {
+          "works": 179,
+          "likes": 2053
+        },
+        "hengda": {
+          "works": 70,
+          "likes": 490
+        },
+        "gengyun": {
+          "works": 121,
+          "likes": 2958
+        },
+        "yanjiao": {
+          "works": 92,
+          "likes": 623
+        },
+        "fangzhi": {
+          "works": 36,
+          "likes": 343
+        }
+      }
     }
   ]
 }
