@@ -7,19 +7,18 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232A5A2A'/><text y='72' x='50' text-anchor='middle' font-size='56' fill='%23FFFAE0' font-family='sans-serif'>豫</text></svg>">
 <style>
   :root{
-    --bg:#FBEBC4;--panel:#FFFFFF;--panel-2:#FFFAEA;
-    --line:#F1E2BE;--line-strong:#DDBC72;
-    --gold:#E0A32B;--gold-2:#A97710;
-    --green:#3A783A;--green-2:#2A5A2A;--green-soft:#EAF3E4;
-    --red:#B4562B;--red-soft:#FBEDE3;
-    --text:#26251C;--muted:#6A6453;--dim:#948D77;
+    --bg:#F0C241;--panel:#FFFFFF;--panel-2:#FFFBEC;
+    --line:#E5B740;--line-strong:#C89112;
+    --gold:#E8B433;--gold-2:#9A6C0A;
+    --green:#3A783A;--green-2:#234C23;--green-soft:#EAF3E4;
+    --red:#A9491F;--red-soft:#FCEDE3;
+    --text:#231F12;--muted:#57481F;--dim:#7A6836;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{
     background:
-      radial-gradient(1300px 680px at 50% -22%, rgba(248,203,79,.55), transparent 68%),
-      radial-gradient(760px 420px at 100% -4%, rgba(58,120,58,.06), transparent 58%),
+      radial-gradient(1200px 520px at 50% -18%, rgba(255,255,255,.22), transparent 66%),
       var(--bg);
     color:var(--text);
     font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
@@ -45,7 +44,7 @@
   .brand-text .sub{font-size:12px;color:var(--muted);letter-spacing:.16em;margin-top:5px}
   header .spacer{flex:1}
   .status{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--green-2);
-    background:#FFFFFF;border:1px solid #CFE3C6;border-radius:999px;padding:8px 14px}
+    background:#FFFFFF;border:1px solid #BFD8B2;border-radius:999px;padding:8px 14px}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 9px rgba(58,120,58,.7);flex:none}
   .dot.warn{background:#D9902A;box-shadow:0 0 9px rgba(217,144,42,.7)}
   .clock{text-align:right}
@@ -86,14 +85,14 @@
   .day .delta b.zero{color:var(--dim)}
   .day .tag{flex:none;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:700;min-width:74px;text-align:center}
   .day .tag.up{background:var(--green-soft);color:var(--green-2);border:1px solid #C4DFB9}
-  .day .tag.flat{background:#F5F1E4;color:var(--dim);border:1px solid #EDE6D2}
+  .day .tag.flat{background:#FFF6D9;color:#7A6836;border:1px solid #EBD39A}
   .day-empty{padding:14px 16px;color:var(--dim);font-size:12.5px;background:var(--panel);
     border:1px dashed var(--line-strong);border-radius:12px}
 
   .main{display:grid;grid-template-columns:minmax(0,2fr) minmax(300px,1fr);gap:16px;margin-top:16px}
   .section-head{display:flex;align-items:baseline;gap:10px;margin-bottom:11px}
   .section-head h2{font-size:15px;font-weight:800;letter-spacing:.1em;color:var(--green-2);
-    padding-left:10px;border-left:3px solid var(--gold);line-height:1.1}
+    padding-left:10px;border-left:3px solid var(--green-2);line-height:1.1}
   .section-head .en{font-size:10.5px;color:var(--dim);letter-spacing:.2em;text-transform:uppercase}
   .section-head .note{font-size:11.5px;color:var(--muted);margin-left:auto}
 
@@ -153,7 +152,7 @@
   .chip i{font-style:normal;opacity:.65;margin-left:5px;font-size:11px}
   .stream{display:flex;flex-direction:column;gap:9px;max-height:640px;overflow-y:auto;padding-right:6px}
   .stream::-webkit-scrollbar{width:5px}
-  .stream::-webkit-scrollbar-thumb{background:#E7D9B6;border-radius:3px}
+  .stream::-webkit-scrollbar-thumb{background:#D8AE3E;border-radius:3px}
   .cmt{position:relative;padding:11px 13px 11px 15px;border-radius:11px;background:var(--panel-2);border:1px solid var(--line)}
   .cmt::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:2.5px;border-radius:2px;background:#D8CBA8}
   .cmt.bad{border-color:#EFD3BF;background:var(--red-soft)}
@@ -166,7 +165,7 @@
   .kw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
   .kw span{padding:4px 10px;border-radius:7px;font-size:12px;line-height:1.4}
   .kw span.p{color:var(--green-2);background:var(--green-soft);border:1px solid #C4DFB9}
-  span.mx{color:var(--muted);background:#F5F1E4;border:1px solid #EDE6D2}
+  span.mx{color:#57481F;background:#FFF6D9;border:1px solid #EBD39A}
   .kw span.n{color:var(--red);background:var(--red-soft);border:1px solid #EFD3BF}
 
   footer{margin-top:20px;padding-top:15px;border-top:1px solid var(--line-strong);
