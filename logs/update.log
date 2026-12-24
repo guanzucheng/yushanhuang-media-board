@@ -124,3 +124,11 @@
 [13:00:07] 豫膳煌胡辣汤(燕郊开发区店)专用号: 作品 93->93, 赞 626->626
 [13:00:08] 豫膳煌胡辣汤(纺织路店)专用号: 作品 37->37, 赞 344->344
 [13:00:08] build.py 退出码 0
+[13:00:43] push 成功
+[13:00:43] 完成
+[13:15:03]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[13:15:03]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[13:15:03]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[13:15:03]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[13:15:03]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[13:15:03] build.py 退出码 0
