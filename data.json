@@ -1,7 +1,7 @@
 {
   "meta": {
     "brand": "豫膳煌",
-    "updated_at": "2026-12-24T16:44:57+08:00",
+    "updated_at": "2026-12-24T19:30:04+08:00",
     "source": "抖音生活服务·门店公开页",
     "note": "门店与账号数据来自抖音公开页面（生活服务门店页 + 账号主页），抓取时点见 updated_at；银河君庭店、荣校东路店暂停营业，暂未纳入",
     "last_check_date": "2026-12-24"
@@ -499,7 +499,7 @@
       "douyin_id": "42854295917",
       "sec_uid": "MS4wLjABAAAAUki4ZFVRb1xRbqLtXbLKP6lakiDFgfJUXM8oQJO_y6E",
       "works": 179,
-      "likes": 2054,
+      "likes": 2055,
       "following": 10,
       "pin": 1,
       "note": "企业认证：河南豫福膳餐饮管理有限公司·粉丝700"
@@ -531,7 +531,7 @@
       "douyin_id": "ysh111111888888",
       "sec_uid": "MS4wLjABAAAAbks3y8Vcu8Sx_p1lTrRfeM4sh0zEEz33wHyHMzRR74Y",
       "works": 93,
-      "likes": 626,
+      "likes": 627,
       "following": 20
     },
     {
@@ -600,11 +600,11 @@
     },
     {
       "date": "2026-12-24",
-      "at": "16:44",
+      "at": "19:30",
       "accounts": {
         "brand": {
           "works": 179,
-          "likes": 2054
+          "likes": 2055
         },
         "hengda": {
           "works": 72,
@@ -616,7 +616,7 @@
         },
         "yanjiao": {
           "works": 93,
-          "likes": 626
+          "likes": 627
         },
         "fangzhi": {
           "works": 37,
