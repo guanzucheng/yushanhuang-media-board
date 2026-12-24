@@ -1,7 +1,7 @@
 {
   "meta": {
     "brand": "豫膳煌",
-    "updated_at": "2026-12-25T06:30:07+08:00",
+    "updated_at": "2026-12-25T06:45:04+08:00",
     "source": "抖音生活服务·门店公开页",
     "note": "门店与账号数据来自抖音公开页面（生活服务门店页 + 账号主页），抓取时点见 updated_at；银河君庭店、荣校东路店暂停营业，暂未纳入",
     "last_check_date": "2026-12-25"
@@ -498,8 +498,8 @@
       "name": "豫膳煌·胡辣汤",
       "douyin_id": "42854295917",
       "sec_uid": "MS4wLjABAAAAUki4ZFVRb1xRbqLtXbLKP6lakiDFgfJUXM8oQJO_y6E",
-      "works": 0,
-      "likes": 0,
+      "works": 179,
+      "likes": 2055,
       "following": 10,
       "pin": 1,
       "note": "企业认证：河南豫福膳餐饮管理有限公司·粉丝700"
@@ -626,11 +626,11 @@
     },
     {
       "date": "2026-12-25",
-      "at": "06:30",
+      "at": "06:45",
       "accounts": {
         "brand": {
-          "works": 0,
-          "likes": 0
+          "works": 179,
+          "likes": 2055
         },
         "hengda": {
           "works": 72,
