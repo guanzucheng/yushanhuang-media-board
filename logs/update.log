@@ -421,3 +421,16 @@ error: failed to push some refs to 'https://github.com/guanzucheng/yushanhuang-m
 [23:30:07] 豫膳煌胡辣汤(燕郊开发区店)专用号: 作品 93->93, 赞 627->627
 [23:30:07] 豫膳煌胡辣汤(纺织路店)专用号: 作品 37->37, 赞 344->344
 [23:30:07] build.py 退出码 0
+[23:33:08] push 失败: fatal: unable to access 'https://github.com/guanzucheng/yushanhuang-media-board.git/': Error in the HTTP2 framing layer
+[23:33:08] 改用 GitHub API 上传 index.html / data.json
+[23:33:11]   API 上传 index.html 200
+[23:33:14]   API 上传 data.json 200
+[23:33:14] API 上传完成
+[23:33:14] 完成
+[23:45:04] 豫膳煌·胡辣汤: 作品 179->179, 赞 2055->2055
+[23:45:04] 豫膳煌胡辣汤(恒大帝景店)专用号: 作品 72->72, 赞 495->495
+[23:45:04] 豫膳煌呼和浩特耕耘大厦店专用号: 作品 122->122, 赞 2962->2962
+[23:45:04] 豫膳煌胡辣汤(燕郊开发区店)专用号: 作品 93->93, 赞 627->627
+[23:45:05] 豫膳煌胡辣汤(纺织路店)专用号: 作品 37->37, 赞 344->344
+[23:45:05] build.py 退出码 0
+[23:45:07] 远端有 2 个新提交，先合并（本地数据优先）
