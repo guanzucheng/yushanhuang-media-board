@@ -132,3 +132,15 @@
 [13:15:03]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
 [13:15:03]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
 [13:15:03] build.py 退出码 0
+[13:15:03] push 失败: fatal: unable to access 'https://github.com/guanzucheng/yushanhuang-media-board.git/': Could not resolve host: github.com
+[13:15:03] 改用 GitHub API 上传 index.html / data.json
+[13:15:03]   API 上传 index.html 失败 URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[13:15:03]   API 上传 data.json 失败 URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[13:15:03] API 上传未全部成功
+[13:15:03] 完成
+[13:30:00]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[13:30:00]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[13:30:00]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[13:30:00]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[13:30:00]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[13:30:00] build.py 退出码 0
