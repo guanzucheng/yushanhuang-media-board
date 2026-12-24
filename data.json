@@ -1,10 +1,10 @@
 {
   "meta": {
     "brand": "豫膳煌",
-    "updated_at": "2026-12-23T18:00:05+08:00",
+    "updated_at": "2026-12-24T09:51:58+08:00",
     "source": "抖音生活服务·门店公开页",
     "note": "门店与账号数据来自抖音公开页面（生活服务门店页 + 账号主页），抓取时点见 updated_at；银河君庭店、荣校东路店暂停营业，暂未纳入",
-    "last_check_date": "2026-12-23"
+    "last_check_date": "2026-12-24"
   },
   "stores": [
     {
@@ -499,7 +499,7 @@
       "douyin_id": "42854295917",
       "sec_uid": "MS4wLjABAAAAUki4ZFVRb1xRbqLtXbLKP6lakiDFgfJUXM8oQJO_y6E",
       "works": 179,
-      "likes": 2053,
+      "likes": 2054,
       "following": 10,
       "pin": 1,
       "note": "企业认证：河南豫福膳餐饮管理有限公司·粉丝700"
@@ -510,8 +510,8 @@
       "name": "豫膳煌胡辣汤(恒大帝景店)专用号",
       "douyin_id": "32890598415",
       "sec_uid": "MS4wLjABAAAAu37_QDN6Mg8RLT7S6OMR6p7MfgeGNK8lhZ85Y8b6n8g",
-      "works": 70,
-      "likes": 490,
+      "works": 72,
+      "likes": 495,
       "following": 1
     },
     {
@@ -521,7 +521,7 @@
       "douyin_id": "63183053656",
       "sec_uid": "MS4wLjABAAAApfttuWvkwm8-kfB5R4xDc_4qRwrUnMZHhOLFdzHQNDi4DM7Aq43kF1nT72v8WQFx",
       "works": 122,
-      "likes": 2960,
+      "likes": 2961,
       "following": 90
     },
     {
@@ -530,8 +530,8 @@
       "name": "豫膳煌胡辣汤(燕郊开发区店)专用号",
       "douyin_id": "ysh111111888888",
       "sec_uid": "MS4wLjABAAAAbks3y8Vcu8Sx_p1lTrRfeM4sh0zEEz33wHyHMzRR74Y",
-      "works": 92,
-      "likes": 624,
+      "works": 93,
+      "likes": 626,
       "following": 20
     },
     {
@@ -540,8 +540,8 @@
       "name": "豫膳煌胡辣汤(纺织路店)专用号",
       "douyin_id": "dyqkbv5cxqoh",
       "sec_uid": "MS4wLjABAAAAdQQlGYSTf-1-A97xl5-8yg_hHq-i2Wm-m7_Jz6HujKRRWs4Jq-bIJcWwNzJisPx8",
-      "works": 36,
-      "likes": 343,
+      "works": 37,
+      "likes": 344,
       "following": 1000
     }
   ],
@@ -595,6 +595,32 @@
         "fangzhi": {
           "works": 36,
           "likes": 343
+        }
+      }
+    },
+    {
+      "date": "2026-12-24",
+      "at": "09:51",
+      "accounts": {
+        "brand": {
+          "works": 179,
+          "likes": 2054
+        },
+        "hengda": {
+          "works": 72,
+          "likes": 495
+        },
+        "gengyun": {
+          "works": 122,
+          "likes": 2961
+        },
+        "yanjiao": {
+          "works": 93,
+          "likes": 626
+        },
+        "fangzhi": {
+          "works": 37,
+          "likes": 344
         }
       }
     }
