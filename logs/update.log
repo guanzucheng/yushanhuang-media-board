@@ -67,3 +67,15 @@
 [11:30:06] 豫膳煌胡辣汤(燕郊开发区店)专用号: 作品 93->93, 赞 626->626
 [11:30:06] 豫膳煌胡辣汤(纺织路店)专用号: 作品 37->37, 赞 344->344
 [11:30:06] build.py 退出码 0
+[11:32:14] push 失败: fatal: Authentication failed for 'https://github.com/guanzucheng/yushanhuang-media-board.git/'
+[11:32:14] 改用 GitHub API 上传 index.html / data.json
+[11:32:18]   API 上传 index.html 200
+[11:32:20]   API 上传 data.json 200
+[11:32:20] API 上传完成
+[11:32:20] 完成
+[11:45:04]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[11:45:04]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[11:45:04]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[11:45:04]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[11:45:04]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[11:45:04] build.py 退出码 0
