@@ -703,3 +703,15 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 [07:00:05] 豫膳煌胡辣汤(燕郊开发区店)专用号: 作品 93->93, 赞 627->627
 [07:00:05] 豫膳煌胡辣汤(纺织路店)专用号: 作品 38->38, 赞 345->345
 [07:00:05] build.py 退出码 0
+[07:03:56] push 失败: fatal: Authentication failed for 'https://github.com/guanzucheng/yushanhuang-media-board.git/'
+[07:03:56] 改用 GitHub API 上传 index.html / data.json
+[07:03:59]   API 上传 index.html 200
+[07:04:02]   API 上传 data.json 200
+[07:04:02] API 上传完成
+[07:04:02] 完成
+[09:34:12]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[09:34:12]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[09:34:12]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[09:34:12]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[09:34:12]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[09:34:12] build.py 退出码 0
