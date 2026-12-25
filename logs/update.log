@@ -715,3 +715,16 @@ hint: See the 'Note about fast-forwards' in 'git push --help' for details.
 [09:34:12]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
 [09:34:12]   抓取失败 sec_uid=MS4wLjABAAAA… URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
 [09:34:12] build.py 退出码 0
+[09:34:13] push 失败: fatal: unable to access 'https://github.com/guanzucheng/yushanhuang-media-board.git/': Could not resolve host: github.com
+[09:34:13] 改用 GitHub API 上传 index.html / data.json
+[09:34:13]   API 上传 index.html 失败 URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[09:34:13]   API 上传 data.json 失败 URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>
+[09:34:13] API 上传未全部成功
+[09:34:13] 完成
+[09:45:04] 豫膳煌·胡辣汤: 作品 179->179, 赞 2055->2055
+[09:45:04] 豫膳煌胡辣汤(恒大帝景店)专用号: 作品 72->72, 赞 495->495
+[09:45:05] 豫膳煌呼和浩特耕耘大厦店专用号: 作品 122->122, 赞 2963->2963
+[09:45:05] 豫膳煌胡辣汤(燕郊开发区店)专用号: 作品 93->93, 赞 627->628
+[09:45:06] 豫膳煌胡辣汤(纺织路店)专用号: 作品 38->38, 赞 345->346
+[09:45:06] build.py 退出码 0
+[09:45:07] 远端有 2 个新提交，先合并（本地数据优先）
