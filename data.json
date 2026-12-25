@@ -1,7 +1,7 @@
 {
   "meta": {
     "brand": "豫膳煌",
-    "updated_at": "2026-12-25T14:27:33+08:00",
+    "updated_at": "2026-12-25T18:10:31+08:00",
     "source": "抖音生活服务·门店公开页 + 大众点评·商户公开页",
     "note": "门店与账号数据来自抖音公开页面（生活服务门店页 + 账号主页）；祥盛街店评分/人均/分项来自大众点评商户页（m.dianping.com/shop/H9q9ThyGpvSGIGwq），点评不公开评价条数，故该店好评/中差评留空；抓取时点见 updated_at。银河君庭店、荣校东路店暂停营业，暂未纳入",
     "last_check_date": "2026-12-25"
@@ -83,7 +83,7 @@
         "uuid": "H9q9ThyGpvSGIGwq",
         "url": "https://m.dianping.com/shopinfo/H9q9ThyGpvSGIGwq",
         "captured": "2026-12-25",
-        "pics": 412,
+        "pics": 410,
         "biz": "休息中"
       },
       "id_note": "门店与评分来自大众点评公开商户页；点评不公开评价条数，故好评/中差评留空"
@@ -592,7 +592,7 @@
       "douyin_id": "dyqkbv5cxqoh",
       "sec_uid": "MS4wLjABAAAAdQQlGYSTf-1-A97xl5-8yg_hHq-i2Wm-m7_Jz6HujKRRWs4Jq-bIJcWwNzJisPx8",
       "works": 38,
-      "likes": 347,
+      "likes": 348,
       "following": 1000,
       "tags": [],
       "verify": "商家认证账号",
@@ -683,7 +683,7 @@
     },
     {
       "date": "2026-12-25",
-      "at": "14:27",
+      "at": "18:10",
       "accounts": {
         "brand": {
           "works": 179,
@@ -703,7 +703,7 @@
         },
         "fangzhi": {
           "works": 38,
-          "likes": 347
+          "likes": 348
         }
       }
     }
