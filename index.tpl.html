@@ -502,7 +502,7 @@ function renderMeta(){
     `${dt.getFullYear()}年${dt.getMonth()+1}月${dt.getDate()}日 · 抓取时间`;
 }
 
-/* 数据新鲜度：后台每 15 分钟抓取并发布一次 */
+/* 数据新鲜度：后台每天 17:00 抓取并发布一次 */
 function freshness(){
   const s = DATA.meta && DATA.meta.updated_at;
   const at = s ? new Date(s) : null;
@@ -510,9 +510,10 @@ function freshness(){
   const dot = document.getElementById('dot');
   if(!at || isNaN(at)){ st.textContent='数据源正常 · 抖音生活服务'; dot.classList.remove('warn'); return; }
   const age = Math.max(0, Math.round((Date.now()-at.getTime())/60000));
-  if(age < 20){ st.textContent = `数据最新 · ${age<1?'刚刚':age+' 分钟前'}`; dot.classList.remove('warn'); }
-  else if(age < 70){ st.textContent = `数据 ${age} 分钟前更新`; dot.classList.remove('warn'); }
-  else { st.textContent = `数据 ${age} 分钟前更新，后台抓取可能有延迟`; dot.classList.add('warn'); }
+  const hh = Math.floor(age/60), mm = age%60;
+  if(age < 60){ st.textContent = `数据最新 · ${age<1?'刚刚':age+' 分钟前'}`; dot.classList.remove('warn'); }
+  else if(age < 1560){ st.textContent = `数据 ${hh} 小时${mm?(mm+' 分'):''}前更新 · 每日 17:00 抓取`; dot.classList.remove('warn'); }
+  else { st.textContent = `已 ${hh} 小时未更新，今天 17:00 的抓取可能失败`; dot.classList.add('warn'); }
 }
 
 function tick(){
