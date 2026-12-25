@@ -138,6 +138,9 @@
   .st-stats .v.bad{color:var(--red)}
   .st-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--dim);margin-top:9px;letter-spacing:.03em}
   .st-tag{color:var(--gold-2);opacity:.95;font-size:11px;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .st-src{display:inline-block;margin-left:7px;font-size:10px;font-weight:700;letter-spacing:.03em;
+    color:#2F6B33;background:#EAF4E4;border:1px solid #CFE3C6;border-radius:999px;padding:1px 6px;vertical-align:1px}
+  .st-sub{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);margin-top:9px;letter-spacing:.02em}
 
   .side{display:flex;flex-direction:column;gap:14px}
   .panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 16px}
@@ -388,11 +391,16 @@ function renderStores(){
     const has = typeof s.rating==='number';
     const pct = has ? (s.rating/5*100) : 0;
     const barCls = has && s.rating>=4.3 ? 'good' : '';
-    const warn = s.bad>=2 || (has && s.rating<4.0);
+    const badN = typeof s.bad==='number' ? s.bad : null;
+    const warn = (badN!==null && badN>=2) || (has && s.rating<4.0);
+    const srcTag = s.src==='dp' ? '<span class="st-src">大众点评</span>' : '';
+    const footRight = s.latest
+      ? '最新 '+s.latest.slice(5).replace('-','/')
+      : ((s.dp && s.dp.captured) ? '点评录入 '+s.dp.captured.slice(5).replace('-','/') : '');
     return `<div class="st ${warn?'warn-st':''}">
       <div class="st-top">
         <div>
-          <div class="st-name">${s.name}</div>
+          <div class="st-name">${s.name}${srcTag}</div>
           <div class="st-city">${s.city} · ${s.hours}</div>
         </div>
         <div class="score">
@@ -401,14 +409,15 @@ function renderStores(){
         </div>
       </div>
       <div class="bar"><i class="${barCls}" style="width:${pct}%"></i></div>
+      ${s.sub?`<div class="st-sub">${s.sub}</div>`:''}
       <div class="st-stats">
         <div><div class="k">人均</div><div class="v num">${s.price}元</div></div>
-        <div><div class="k">好评</div><div class="v num">${s.good}</div></div>
-        <div><div class="k">中差评</div><div class="v num ${s.bad?'bad':''}">${s.bad}</div></div>
+        <div><div class="k">好评</div><div class="v num">${typeof s.good==='number'?s.good:'—'}</div></div>
+        <div><div class="k">中差评</div><div class="v num ${badN?'bad':''}">${badN===null?'—':badN}</div></div>
       </div>
       <div class="st-foot">
         <span class="st-tag">${s.tag||''}</span>
-        <span>最新 ${s.latest.slice(5).replace('-','/')}</span>
+        <span>${footRight}</span>
       </div>
     </div>`;
   }).join('');
@@ -497,7 +506,7 @@ function renderMeta(){
   const good = DATA.comments.filter(c=>c.y==='good').length;
   document.getElementById('sample').textContent =
     `${DATA.comments.length} 条（好评 ${good} / 中差评 ${DATA.comments.length-good}）`;
-  document.getElementById('sub').textContent = `${DATA.stores.length} 家门店 · ${(DATA.accounts||[]).length} 个账号 · 抖音公开数据`;
+  document.getElementById('sub').textContent = `${DATA.stores.length} 家门店 · ${(DATA.accounts||[]).length} 个账号 · 抖音 + 大众点评公开数据`;
   document.getElementById('today').textContent =
     `${dt.getFullYear()}年${dt.getMonth()+1}月${dt.getDate()}日 · 抓取时间`;
 }
