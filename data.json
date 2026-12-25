@@ -1,7 +1,7 @@
 {
   "meta": {
     "brand": "豫膳煌",
-    "updated_at": "2026-12-25T13:30:08+08:00",
+    "updated_at": "2026-12-25T13:34:08+08:00",
     "source": "抖音生活服务·门店公开页",
     "note": "门店与账号数据来自抖音公开页面（生活服务门店页 + 账号主页），抓取时点见 updated_at；银河君庭店、荣校东路店暂停营业，暂未纳入",
     "last_check_date": "2026-12-25"
@@ -502,7 +502,14 @@
       "likes": 2055,
       "following": 10,
       "pin": 1,
-      "note": "企业认证：河南豫福膳餐饮管理有限公司·粉丝700"
+      "note": "企业认证：河南豫福膳餐饮管理有限公司·粉丝700",
+      "tags": [],
+      "verify": "河南豫福膳餐饮管理有限公司",
+      "signature": "•精选30余味中草药及秘制调料并加入羊骨鲜汤精心熬制而成，只为一碗好的胡辣汤。 •【坚持地道】【优选食材】【坚持创新】是豫膳煌至始至终不懈追求并坚持贯彻的经营原",
+      "tags_auto": [
+        "河南豫福膳餐饮管理有限…",
+        "胡辣汤"
+      ]
     },
     {
       "id": "hengda",
@@ -512,7 +519,13 @@
       "sec_uid": "MS4wLjABAAAAu37_QDN6Mg8RLT7S6OMR6p7MfgeGNK8lhZ85Y8b6n8g",
       "works": 72,
       "likes": 495,
-      "following": 1
+      "following": 1,
+      "tags": [],
+      "verify": "商家认证账号",
+      "signature": "",
+      "tags_auto": [
+        "商家认证账号"
+      ]
     },
     {
       "id": "gengyun",
@@ -522,7 +535,15 @@
       "sec_uid": "MS4wLjABAAAApfttuWvkwm8-kfB5R4xDc_4qRwrUnMZHhOLFdzHQNDi4DM7Aq43kF1nT72v8WQFx",
       "works": 122,
       "likes": 2965,
-      "following": 90
+      "following": 90,
+      "tags": [],
+      "verify": "商家认证账号",
+      "signature": "金汤胡辣汤 好喝更健康 传承百年老味道",
+      "tags_auto": [
+        "商家认证账号",
+        "胡辣汤",
+        "金汤"
+      ]
     },
     {
       "id": "yanjiao",
@@ -532,7 +553,13 @@
       "sec_uid": "MS4wLjABAAAAbks3y8Vcu8Sx_p1lTrRfeM4sh0zEEz33wHyHMzRR74Y",
       "works": 93,
       "likes": 628,
-      "following": 20
+      "following": 20,
+      "tags": [],
+      "verify": "商家认证账号",
+      "signature": "",
+      "tags_auto": [
+        "商家认证账号"
+      ]
     },
     {
       "id": "fangzhi",
@@ -542,7 +569,13 @@
       "sec_uid": "MS4wLjABAAAAdQQlGYSTf-1-A97xl5-8yg_hHq-i2Wm-m7_Jz6HujKRRWs4Jq-bIJcWwNzJisPx8",
       "works": 38,
       "likes": 347,
-      "following": 1000
+      "following": 1000,
+      "tags": [],
+      "verify": "商家认证账号",
+      "signature": "",
+      "tags_auto": [
+        "商家认证账号"
+      ]
     }
   ],
   "history": [
@@ -626,7 +659,7 @@
     },
     {
       "date": "2026-12-25",
-      "at": "13:30",
+      "at": "13:34",
       "accounts": {
         "brand": {
           "works": 179,

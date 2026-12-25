@@ -158,6 +158,21 @@ def main():
         if info.get("nickname"):
             acc["name"] = info["nickname"]
 
+        # —— 账号标签：认证信息 + 简介关键词（抖音不公开垂类/人群标签）——
+        ver = (info.get("enterprise_verify_reason")
+               or info.get("custom_verify") or "").strip()
+        acc["verify"] = ver
+        sig = (info.get("signature") or "").replace("\n", " ").strip()
+        acc["signature"] = sig[:80]
+        auto = list(acc.get("tags_auto") or [])
+        if ver:
+            auto.append(ver if len(ver) <= 12 else ver[:11] + "…")
+        for kw in ("胡辣汤", "金汤", "水煎包", "油馍头", "早餐", "加盟"):
+            if kw in sig:
+                auto.append(kw)
+        seen = set()
+        acc["tags_auto"] = [x for x in auto if not (x in seen or seen.add(x))]
+
         dw = (new_works - old_works) if (new_works is not None and old_works is not None) else 0
         dl = (new_likes - old_likes) if (new_likes is not None and old_likes is not None) else 0
         if dw > 0:

@@ -77,6 +77,8 @@
   .ac .left{flex:1 1 auto;min-width:0}
   .ac .nm{font-size:13px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ac .did{font-size:11px;color:var(--dim);margin-top:3px;letter-spacing:.03em}
+  .tg{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;font-size:10px;line-height:15px;border:1px solid rgba(201,162,39,.5);color:#c9a227;background:rgba(201,162,39,.08)}
+  .tg.man{border-color:rgba(140,74,30,.55);color:#8c4a1e;background:rgba(140,74,30,.10)}
   .ac .did b{color:var(--green);font-weight:700}
   .ac .row{display:flex;gap:22px;flex:0 0 auto;text-align:center}
   .ac .row .k{font-size:10px;color:var(--dim);letter-spacing:.06em}
@@ -317,7 +319,7 @@ function renderAccounts(){
     <div class="ac">
       <div class="left">
         <div class="nm">${a.name}</div>
-        <div class="did">抖音号 ${a.douyin_id} · <b>${a.store}</b>${a.note?` · ${a.note}`:''}</div>
+        <div class="did">抖音号 ${a.douyin_id} · <b>${a.store}</b>${a.note?` · ${a.note}`:''}${(a.tags||[]).map(t=>`<span class="tg man">${t}</span>`).join('')}${(a.tags_auto||[]).map(t=>`<span class="tg">${t}</span>`).join('')}</div>
       </div>
       <div class="row">
         <div><div class="k">作品</div><div class="v num">${a.works}</div></div>
