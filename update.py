@@ -12,8 +12,11 @@
 自动运行：由 launchd 每天 10:00 触发（见 定时任务安装.md）
 """
 
+import gzip
+import http.client
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.parse
@@ -55,6 +58,58 @@ def fetch_account(sec_uid):
     except Exception as e:
         log(f"  抓取失败 sec_uid={sec_uid[:12]}… {type(e).__name__}: {e}")
         return None
+
+
+PC_UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+         "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36")
+
+
+def fetch_dp(uuid):
+    """大众点评商户公开页（免登录头部数据）。失败返回 None"""
+    if not uuid:
+        return None
+    url = f"https://m.dianping.com/shop/{uuid}"
+    req = urllib.request.Request(url, headers={
+        "User-Agent": PC_UA,
+        "Accept-Language": "zh-CN,zh;q=0.9",
+        "Accept-Encoding": "gzip",
+    })
+    raw = b""
+    enc = ""
+    try:
+        with urllib.request.urlopen(req, timeout=25) as r:
+            enc = r.headers.get("Content-Encoding", "") or ""
+            raw = r.read()
+    except http.client.IncompleteRead as e:
+        raw = e.partial
+    except Exception as e:
+        log(f"  点评抓取失败 {uuid[:10]}… {type(e).__name__}: {e}")
+        return None
+    if "gzip" in enc and raw:
+        try:
+            raw = gzip.decompress(raw)
+        except Exception:
+            pass
+    h = raw.decode("utf-8", "ignore")
+    out = {}
+    m = re.search(r'"shopPowerRate":"([0-9.]+)"', h)
+    if m:
+        out["rating"] = float(m.group(1))
+    m = re.search(r'"avgPrice":([0-9]+)', h)
+    if m:
+        out["price"] = int(m.group(1))
+    m = re.search(r'"scoreTextList":\[([^\]]*)\]', h)
+    if m:
+        parts = [p.replace(":", " ") for p in re.findall(r'"([^"]+)"', m.group(1))]
+        if parts:
+            out["sub"] = " · ".join(parts)
+    m = re.search(r'"bizStatus":"([^"]+)"', h)
+    if m:
+        out["biz"] = m.group(1)
+    m = re.search(r'"picCount":([0-9]+)', h)
+    if m:
+        out["pics"] = int(m.group(1))
+    return out or None
 
 
 def to_int(v):
@@ -181,6 +236,31 @@ def main():
             changes.append(f"**{acc.get('store') or acc.get('name')}** 新增 {dl} 赞（累计 {new_likes}）")
         status.append((acc.get("store") or acc.get("name"), dw, new_works))
         log(f"{acc.get('name')}: 作品 {old_works}->{new_works}, 赞 {old_likes}->{new_likes}")
+
+    # —— 大众点评门店：手工录入一次，之后每次刷新评分/人均/分项 ——
+    for st in data.get("stores", []):
+        dp = st.get("dp")
+        if not dp or not dp.get("uuid"):
+            continue
+        info = fetch_dp(dp["uuid"])
+        if not info:
+            dp["last_error"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+            log(f"{st.get('name')}: 点评本次刷新失败，保留上次数据")
+            continue
+        if "rating" in info:
+            st["rating"] = info["rating"]
+        if "price" in info:
+            st["price"] = info["price"]
+        if "sub" in info:
+            st["sub"] = info["sub"]
+        if "biz" in info:
+            dp["biz"] = info["biz"]
+        if "pics" in info:
+            dp["pics"] = info["pics"]
+        dp["captured"] = today
+        dp.pop("last_error", None)
+        log(f"{st.get('name')}: 点评 评分 {st.get('rating')} / 人均 {st.get('price')}"
+            f" / 状态 {info.get('biz','')}")
 
     # —— 记录当日快照，供大屏「每日更新榜」对比 ——
     snap = {"date": today, "at": datetime.now().strftime("%H:%M"),
