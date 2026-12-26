@@ -72,18 +72,18 @@
   .kpi.good::after{background:linear-gradient(var(--gold),rgba(224,163,43,0))}
   .kpi.good .val{color:var(--green)}
 
-  .accs{display:grid;grid-template-columns:1fr;gap:9px}
-  .ac{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:11px 16px;position:relative;overflow:hidden;display:flex;align-items:center;gap:16px}
+  .accs{display:grid;grid-template-columns:1fr;gap:6px}
+  .ac{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 13px;position:relative;overflow:hidden;
+      display:grid;grid-template-columns:205px minmax(0,1fr) auto;align-items:center;gap:12px}
   .ac::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--green),rgba(58,120,58,0))}
-  .ac .left{flex:1 1 auto;min-width:0}
-  .ac .nm{font-size:13px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ac .did{font-size:11px;color:var(--dim);margin-top:3px;letter-spacing:.03em}
-  .tg{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:3px;font-size:10px;line-height:15px;border:1px solid rgba(201,162,39,.5);color:#c9a227;background:rgba(201,162,39,.08)}
+  .ac .nm{font-size:12.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ac .did{font-size:10.5px;color:var(--dim);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tg{display:inline-block;margin-left:5px;padding:0 5px;border-radius:3px;font-size:9.5px;line-height:14px;border:1px solid rgba(201,162,39,.5);color:#c9a227;background:rgba(201,162,39,.08)}
   .tg.man{border-color:rgba(140,74,30,.55);color:#8c4a1e;background:rgba(140,74,30,.10)}
   .ac .did b{color:var(--green);font-weight:700}
-  .ac .row{display:flex;gap:22px;flex:0 0 auto;text-align:center}
-  .ac .row .k{font-size:10px;color:var(--dim);letter-spacing:.06em}
-  .ac .row .v{font-size:17px;font-weight:700;margin-top:2px}
+  .ac .row{display:flex;gap:16px;flex:none;text-align:center;align-items:baseline}
+  .ac .row .k{font-size:9.5px;color:var(--dim);letter-spacing:.05em}
+  .ac .row .v{font-size:14px;font-weight:700;margin-top:0}
 
   .days{display:grid;grid-template-columns:1fr;gap:5px}
   .day{background:var(--panel);border:1px solid var(--line);border-radius:10px;
@@ -262,8 +262,9 @@
     .kpis{grid-template-columns:repeat(2,1fr)}
     .sg-grid{grid-template-columns:1fr}
     .clock .t{font-size:20px}
-    .ac{flex-direction:column;align-items:stretch;gap:9px}
-    .ac .row{justify-content:space-between;gap:0}
+    .ac{grid-template-columns:1fr auto;gap:4px 10px;padding:8px 12px}
+    .ac .nm,.ac .did{grid-column:1}
+    .ac .row{grid-column:2;grid-row:1/span 2;gap:12px}
     .pr-grid{grid-template-columns:1fr}
     .is-row{grid-template-columns:1fr 78px;gap:6px 10px}
     .is-row .id,.is-row .ow,.is-row .du{display:none}
@@ -382,10 +383,8 @@ function renderAccounts(){
     ((b.pin||0)-(a.pin||0)) || (b.likes-a.likes));
   document.getElementById('accs').innerHTML = accs.map(a=>`
     <div class="ac">
-      <div class="left">
-        <div class="nm">${a.name}</div>
-        <div class="did">抖音号 ${a.douyin_id} · <b>${a.store}</b>${a.note?` · ${a.note}`:''}${(a.tags||[]).map(t=>`<span class="tg man">${t}</span>`).join('')}${(a.tags_auto||[]).map(t=>`<span class="tg">${t}</span>`).join('')}</div>
-      </div>
+      <div class="nm">${a.name}</div>
+      <div class="did">抖音号 ${a.douyin_id} · <b>${a.store}</b>${a.note?` · ${a.note}`:''}${(a.tags||[]).map(t=>`<span class="tg man">${t}</span>`).join('')}${(a.tags_auto||[]).map(t=>`<span class="tg">${t}</span>`).join('')}</div>
       <div class="row">
         <div><div class="k">作品</div><div class="v num">${a.works}</div></div>
         <div><div class="k">累计获赞</div><div class="v num">${a.likes}</div></div>
