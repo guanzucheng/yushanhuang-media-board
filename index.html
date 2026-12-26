@@ -72,18 +72,19 @@
   .kpi.good::after{background:linear-gradient(var(--gold),rgba(224,163,43,0))}
   .kpi.good .val{color:var(--green)}
 
-  .accs{display:grid;grid-template-columns:1fr;gap:6px}
-  .ac{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 13px;position:relative;overflow:hidden;
-      display:grid;grid-template-columns:205px minmax(0,1fr) auto;align-items:center;gap:12px}
+  .accs{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:9px}
+  .ac{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px;position:relative;overflow:hidden;
+      box-shadow:0 1px 3px rgba(150,115,40,.07)}
   .ac::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--green),rgba(58,120,58,0))}
-  .ac .nm{font-size:12.5px;font-weight:700;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ac .did{font-size:10.5px;color:var(--dim);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ac .nm{font-size:13px;font-weight:700;line-height:1.3;color:var(--green-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ac .did{font-size:10px;color:var(--dim);letter-spacing:.02em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tg{display:inline-block;margin-left:5px;padding:0 5px;border-radius:3px;font-size:9.5px;line-height:14px;border:1px solid rgba(201,162,39,.5);color:#c9a227;background:rgba(201,162,39,.08)}
   .tg.man{border-color:rgba(140,74,30,.55);color:#8c4a1e;background:rgba(140,74,30,.10)}
   .ac .did b{color:var(--green);font-weight:700}
-  .ac .row{display:flex;gap:16px;flex:none;text-align:center;align-items:baseline}
-  .ac .row .k{font-size:9.5px;color:var(--dim);letter-spacing:.05em}
-  .ac .row .v{font-size:14px;font-weight:700;margin-top:0}
+  .ac .row{display:flex;gap:12px;margin-top:8px;padding-top:7px;border-top:1px solid var(--line)}
+  .ac .row>div{min-width:0}
+  .ac .row .k{display:block;font-size:9px;color:var(--dim);letter-spacing:.05em;line-height:1.2}
+  .ac .row .v{font-size:14px;font-weight:700;display:block;line-height:1.25;margin-top:1px}
 
   .days{display:grid;grid-template-columns:1fr;gap:5px}
   .day{background:var(--panel);border:1px solid var(--line);border-radius:10px;
@@ -262,9 +263,7 @@
     .kpis{grid-template-columns:repeat(2,1fr)}
     .sg-grid{grid-template-columns:1fr}
     .clock .t{font-size:20px}
-    .ac{grid-template-columns:1fr auto;gap:4px 10px;padding:8px 12px}
-    .ac .nm,.ac .did{grid-column:1}
-    .ac .row{grid-column:2;grid-row:1/span 2;gap:12px}
+    .accs{grid-template-columns:repeat(2,1fr)}
     .pr-grid{grid-template-columns:1fr}
     .is-row{grid-template-columns:1fr 78px;gap:6px 10px}
     .is-row .id,.is-row .ow,.is-row .du{display:none}
@@ -382,13 +381,13 @@ function renderAccounts(){
   const accs = (DATA.accounts||[]).slice().sort((a,b)=>
     ((b.pin||0)-(a.pin||0)) || (b.likes-a.likes));
   document.getElementById('accs').innerHTML = accs.map(a=>`
-    <div class="ac">
-      <div class="nm">${a.name}</div>
-      <div class="did">抖音号 ${a.douyin_id} · <b>${a.store}</b>${a.note?` · ${a.note}`:''}${(a.tags||[]).map(t=>`<span class="tg man">${t}</span>`).join('')}${(a.tags_auto||[]).map(t=>`<span class="tg">${t}</span>`).join('')}</div>
+    <div class="ac" title="${a.name} · 抖音号 ${a.douyin_id}">
+      <div class="nm">${a.store||a.name}</div>
+      <div class="did">抖音号 ${a.douyin_id}${a.verify?' · 已认证':''}</div>
       <div class="row">
-        <div><div class="k">作品</div><div class="v num">${a.works}</div></div>
-        <div><div class="k">累计获赞</div><div class="v num">${a.likes}</div></div>
-        <div><div class="k">关注</div><div class="v num">${a.following}</div></div>
+        <div><span class="k">作品</span><span class="v num">${a.works}</span></div>
+        <div><span class="k">累计获赞</span><span class="v num">${a.likes}</span></div>
+        <div><span class="k">关注</span><span class="v num">${a.following}</span></div>
       </div>
     </div>`).join('');
   const tw = accs.reduce((s,a)=>s+a.works,0), tl = accs.reduce((s,a)=>s+a.likes,0);
