@@ -202,6 +202,48 @@
     display:flex;gap:22px;flex-wrap:wrap;font-size:11.5px;color:var(--dim);letter-spacing:.03em}
   footer .k{color:var(--green-2);font-weight:700}
 
+  /* —— 门店私域评价表 —— */
+  .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,460px));gap:12px}
+  .pr-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:0 1px 3px rgba(150,115,40,.07)}
+  .pr-head{display:flex;align-items:baseline;gap:9px;margin-bottom:6px}
+  .pr-store{font-size:14.5px;font-weight:700;color:var(--green-2)}
+  .pr-cnt{font-size:11.5px;color:var(--dim)}
+  .pr-avg{margin-left:auto;font-size:11.5px;color:var(--muted)}
+  .pr-avg b{font-size:15px;color:var(--green);font-variant-numeric:tabular-nums}
+  .pr-row{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
+  .pr-st{font-size:13px;letter-spacing:.05em;flex:none;color:var(--gold);padding-top:1px;min-width:70px}
+  .pr-dim{color:var(--dim);font-size:12px}
+  .pr-st.low{color:var(--red)}
+  .pr-body{flex:1;min-width:0;font-size:12.5px;line-height:1.5;color:var(--text)}
+  .pr-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;align-items:center}
+  .pr-tag{font-size:11px;color:var(--red);background:var(--red-soft);border:1px solid #F0CDB8;border-radius:6px;padding:1px 6px}
+  .pr-date{font-size:11px;color:var(--dim)}
+  .pr-empty{font-size:12px;color:var(--dim);padding:10px 0}
+  .pr-src{font-size:11px;color:var(--dim);margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+  .pr-tip{margin-top:10px;font-size:11.8px;color:var(--muted);line-height:1.75;background:#FFFCF2;border:1px dashed var(--line-strong);border-radius:10px;padding:10px 14px}
+  .pr-tip b{color:var(--green-2)}
+
+  /* —— 群问题追踪台账 —— */
+  .is-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .is-k{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 15px;min-width:110px;box-shadow:0 1px 3px rgba(150,115,40,.07)}
+  .is-k i{display:block;font-size:11px;color:var(--dim);font-style:normal;margin-bottom:2px;letter-spacing:.06em}
+  .is-k b{font-size:21px;color:var(--green-2);font-variant-numeric:tabular-nums}
+  .is-k.warn b{color:var(--red)}
+  .is-list{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 1px 3px rgba(150,115,40,.07)}
+  .is-row{display:grid;grid-template-columns:100px 1fr 88px 78px 92px;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);font-size:12.5px}
+  .is-row:first-child{border-top:none}
+  .is-row .id{color:var(--dim);font-size:11.5px}
+  .is-row .sm{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .is-row .ow{color:var(--muted)}
+  .is-row .du{color:var(--dim);font-size:11.5px;text-align:right}
+  .is-row .du.late{color:var(--red);font-weight:600}
+  .st-pill{font-size:11.5px;border-radius:999px;padding:3px 10px;text-align:center}
+  .st-pill.hot{background:var(--red-soft);color:var(--red)}
+  .st-pill.mid{background:#FBF0D2;color:var(--gold-2)}
+  .st-pill.wait{background:#FFFCF2;color:var(--dim);border:1px solid var(--line)}
+  .st-pill.ok{background:var(--green-soft);color:var(--green)}
+  .is-empty{font-size:12.5px;color:var(--dim);padding:16px}
+
   @media (max-width:1080px){
     .kpis{grid-template-columns:repeat(3,1fr)}
     .main,.eval-wrap{grid-template-columns:1fr}
@@ -213,6 +255,9 @@
     .clock .t{font-size:20px}
     .ac{flex-direction:column;align-items:stretch;gap:9px}
     .ac .row{justify-content:space-between;gap:0}
+    .pr-grid{grid-template-columns:1fr}
+    .is-row{grid-template-columns:1fr 78px;gap:6px 10px}
+    .is-row .id,.is-row .ow,.is-row .du{display:none}
   }
 </style>
 </head>
@@ -277,6 +322,14 @@
     </div>
   </div>
 </div>
+
+<div class="section-head" style="margin-top:22px"><h2>门店私域评价表</h2><span class="en">private reviews</span><span class="note" id="prNote"></span></div>
+<div class="pr-grid" id="prGrid"></div>
+<div class="pr-tip"><b>怎么把更多门店放进来：</b>在《豫膳煌门店评价表》里给新门店新建一个子表（字段照呼市店：产品评分、服务评分、问题餐品、顾客留言、提交时间），门店把评价发进各自企微群自动采集，大屏每 15 分钟读一次，新子表会自动出现在上面这张表里，不用改页面。</div>
+
+<div class="section-head" style="margin-top:22px"><h2>群问题追踪台账</h2><span class="en">issue tracker</span><span class="note" id="isNote"></span></div>
+<div class="is-bar" id="isBar"></div>
+<div class="is-list" id="isList"></div>
 
 <footer>
   <div><span class="k">数据来源：</span>抖音公开页面 · 门店页（评分/人均/评价原文）+ 账号主页（作品/获赞/关注）</div>
@@ -530,6 +583,82 @@ function renderKW(){
   }).join('');
 }
 
+/* —— 门店私域评价表（来自企微智能表格，各门店一个子表） —— */
+function stars5(n){ return n ? '★'.repeat(n) + '☆'.repeat(Math.max(0,5-n)) : ''; }
+function renderPrivate(){
+  const P = DATA.private_reviews;
+  const grid = document.getElementById('prGrid');
+  const note = document.getElementById('prNote');
+  if(!grid) return;
+  if(!P || !P.sheets || !P.sheets.length){
+    grid.innerHTML = '<div class="pr-card"><div class="pr-empty">企微智能表格暂无可读数据</div></div>';
+    if(note) note.textContent = '';
+    return;
+  }
+  const total = P.sheets.reduce((a,s)=>a+(s.total_items||0),0);
+  if(note) note.textContent = `${P.sheets.length} 家门店 · ${total} 条 · 读取于 ${P.captured||'—'}`;
+  grid.innerHTML = P.sheets.map(s=>{
+    const rows = (s.items&&s.items.length) ? s.items.map(i=>{
+      const st = i.product || i.service || i.overall;
+      const low = st ? st<=3 : false;
+      const tags = [];
+      if(i.dish) tags.push(`<span class="pr-tag">${i.dish}</span>`);
+      if(i.at) tags.push(`<span class="pr-date">${i.at}</span>`);
+      const txt = i.text || '';
+      const body = txt || '';
+      return `<div class="pr-row">
+        <span class="pr-st ${low?'low':''}">${stars5(st)||'—'}</span>
+        <div class="pr-body">${body}<div class="pr-meta">${tags.join('')}</div></div>
+      </div>`;
+    }).join('') : '<div class="pr-empty">这张子表还没有评价记录</div>';
+    const avg = [];
+    if(s.avg_product!==null&&s.avg_product!==undefined) avg.push(`产品 <b>${s.avg_product}</b>`);
+    if(s.avg_service!==null&&s.avg_service!==undefined) avg.push(`服务 <b>${s.avg_service}</b>`);
+    return `<div class="pr-card">
+      <div class="pr-head">
+        <span class="pr-store">${s.store||s.table}</span>
+        <span class="pr-cnt">${s.total_items||0} 条${s.bad?` · 低分 ${s.bad}`:''}</span>
+        <span class="pr-avg">${avg.join(' · ')||''}</span>
+      </div>
+      ${rows}
+      <div class="pr-src">来源：企微智能表格《豫膳煌门店评价表》· 子表「${s.table}」</div>
+    </div>`;
+  }).join('');
+}
+
+/* —— 群问题追踪台账 —— */
+function statusCls(s){ return s==='已闭环'?'ok':(s==='待认领'?'hot':(s==='处理中'?'mid':'wait')); }
+function renderIssues(){
+  const I = DATA.issues;
+  const bar = document.getElementById('isBar');
+  const list = document.getElementById('isList');
+  const note = document.getElementById('isNote');
+  if(!bar||!list) return;
+  if(!I){
+    bar.innerHTML=''; list.innerHTML='<div class="is-empty">企微表格暂无可读数据</div>';
+    if(note) note.textContent='';
+    return;
+  }
+  if(note) note.textContent = `共 ${I.total||0} 条 · 读取于 ${I.captured||'—'}`;
+  const by = I.by_status||{};
+  const cards = [
+    ['待认领', by['待认领']||0, true],
+    ['处理中', by['处理中']||0, false],
+    ['待确认', by['待确认']||0, false],
+    ['已闭环', by['已闭环']||0, false],
+  ];
+  bar.innerHTML = cards.map(([k,v,warn])=>`<div class="is-k ${warn&&v?'warn':''}"><i>${k}</i><b>${v}</b></div>`).join('');
+  const items = I.items||[];
+  list.innerHTML = items.length ? items.map(i=>`
+    <div class="is-row">
+      <span class="id">${i.id||'—'}</span>
+      <span class="sm" title="${(i.summary||'').replace(/"/g,'&quot;')}">${i.summary||'（无摘要）'}</span>
+      <span class="ow">${i.owner||'—'}</span>
+      <span><span class="st-pill ${statusCls(i.status)}">${i.status}</span></span>
+      <span class="du ${i.late?'late':''}">${i.due||'—'}${i.late?' 超期':''}</span>
+    </div>`).join('') : '<div class="is-empty">台账里还没有问题记录</div>';
+}
+
 function renderMeta(){
   const m = DATA.meta;
   const dt = new Date(m.updated_at);
@@ -568,7 +697,7 @@ function tick(){
 }
 
 function renderAll(){
-  renderKPI(); renderDaily(); renderAccounts(); renderStores(); renderRadar(); renderTodo(); renderChips(); renderStream(); renderKW(); renderMeta(); freshness();
+  renderKPI(); renderDaily(); renderAccounts(); renderStores(); renderRadar(); renderTodo(); renderChips(); renderStream(); renderKW(); renderPrivate(); renderIssues(); renderMeta(); freshness();
 }
 
 /* 拉取线上最新 data.json；返回是否拿到了比当前更新的数据 */
