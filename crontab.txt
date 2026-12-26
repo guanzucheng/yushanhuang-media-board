@@ -1,0 +1,2 @@
+PATH=/home/user/vm/resource-loader/bin:/opt/python3.12/bin:/home/user/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
+*/15 * * * * cd /home/user/Doubao/chats/38460593034222594/board && /opt/python3.12/bin/python3 update.py >> logs/update.log 2>&1
