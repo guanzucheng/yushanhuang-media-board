@@ -123,6 +123,15 @@
   .sg-head i{flex:1;height:1px;background:var(--line);display:block}
   .sg-head em{font-size:10.5px;font-style:normal;color:var(--dim);letter-spacing:.02em}
   .sg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+  .score-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:9px}
+  .sc{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);
+      border-radius:12px;padding:9px 13px;box-shadow:0 1px 3px rgba(150,115,40,.07)}
+  .sc-l{min-width:0;flex:1}
+  .sc-name{font-size:12.5px;font-weight:650;color:var(--green-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sc-sub{font-size:10.5px;color:var(--dim);margin-top:2px;letter-spacing:.02em}
+  .sc-v{font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;line-height:1}
+  .sc-v.low{color:var(--red)}
+  .sc-v.na{font-size:12px;color:var(--dim);font-weight:600}
   .sg-grid.single{grid-template-columns:1fr}
   .st{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 16px 13px;
     transition:border-color .2s,transform .2s;position:relative;overflow:hidden}
@@ -469,6 +478,19 @@ function storeCard(s){
     </div>
   </div>`;
 }
+function scoreChip(s){
+  const has = typeof s.rating==='number';
+  const low = has && s.rating<4.0;
+  const nm = (s.name||'').replace(/（.*?）/g,'').replace(/店$/,'');
+  const plat = s.src==='dp' ? '点评·实时' : '抖音·录入';
+  return `<div class="sc" title="${s.name} · 人均 ${s.price||'—'} 元 · ${s.src==='dp'?'每次抓取实时刷新':'评分录入值'}">
+    <div class="sc-l">
+      <div class="sc-name">${nm}</div>
+      <div class="sc-sub">${plat} · 人均 ${s.price||'—'}</div>
+    </div>
+    <div class="sc-v num ${has?(low?'low':''):'na'}">${has?s.rating.toFixed(1):'—'}</div>
+  </div>`;
+}
 function renderStores(){
   const byScore = (a,b)=>{
     if(typeof a.rating!=='number') return 1;
@@ -479,27 +501,19 @@ function renderStores(){
   const groups = [
     {lb:'抖音生活服务', tip:'评分录入值 · 账号数据每 15 分钟刷新',
      list:all.filter(s=>s.src!=='dp').sort(byScore)},
-    {lb:'大众点评', tip:'商户公开页 · 每 15 分钟自动同步评分',
+    {lb:'大众点评', tip:'商户公开页 · 每 15 分钟实时刷新',
      list:all.filter(s=>s.src==='dp').sort(byScore)}
   ].filter(g=>g.list.length);
   document.getElementById('stores').innerHTML = groups.map(g=>
     `<div class="sgroup">
       <div class="sg-head"><b>${g.lb}</b><span>${g.list.length} 家</span><i></i><em>${g.tip}</em></div>
-      <div class="sg-grid ${g.list.length===1?'single':''}">${g.list.map(storeCard).join('')}</div>
+      <div class="score-row">${g.list.map(scoreChip).join('')}</div>
     </div>`).join('');
   const dy = all.filter(s=>s.src!=='dp').length;
   const dp = all.filter(s=>s.src==='dp').length;
   document.getElementById('storeNote').textContent =
-    `分平台展示 · 抖音 ${dy} 家 / 点评 ${dp} 家`;
+    `抖音 ${dy} 家 / 点评 ${dp} 家`;
 }
-
-const RADAR = [
-  {lb:'肉少 / 汤稀', keys:['肉少量少','汤稀']},
-  {lb:'饼包口感', keys:['口感']},
-  {lb:'价格与活动', keys:['价格活动']},
-  {lb:'出餐慢 / 排队', keys:['出餐排队']},
-  {lb:'口味差评', keys:['难吃']}
-];
 function renderRadar(){
   const rows = RADAR.map(r=>{
     const n = DATA.comments.filter(c=>c.g.some(g=>r.keys.includes(g))).length;
