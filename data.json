@@ -1,7 +1,7 @@
 {
   "meta": {
     "brand": "豫膳煌",
-    "updated_at": "2026-12-26T14:04:51+08:00",
+    "updated_at": "2026-12-26T14:05:19+08:00",
     "source": "抖音生活服务·门店公开页 + 大众点评·商户公开页",
     "note": "门店与账号数据来自抖音公开页面（生活服务门店页 + 账号主页）；祥盛街店评分/人均/分项来自大众点评商户页（m.dianping.com/shop/H9q9ThyGpvSGIGwq），点评不公开评价条数，故该店好评/中差评留空；抓取时点见 updated_at。银河君庭店、荣校东路店暂停营业，暂未纳入",
     "last_check_date": "2026-12-26"
@@ -709,7 +709,7 @@
     },
     {
       "date": "2026-12-26",
-      "at": "14:04",
+      "at": "14:05",
       "accounts": {
         "brand": {
           "works": 179,
@@ -735,7 +735,7 @@
     }
   ],
   "private_reviews": {
-    "captured": "2026-12-26 14:03",
+    "captured": "2026-12-26 14:05",
     "sheets": [
       {
         "table": "豫膳煌（呼市店）",
@@ -746,44 +746,12 @@
         "bad": 2,
         "items": [
           {
-            "product": 3,
-            "service": null,
-            "overall": null,
-            "dish": "测试",
-            "text": "",
-            "at": ""
-          },
-          {
             "product": 5,
             "service": 5,
             "overall": 5,
             "dish": "",
             "text": "",
-            "at": ""
-          },
-          {
-            "product": 5,
-            "service": 5,
-            "overall": 5,
-            "dish": "",
-            "text": "",
-            "at": ""
-          },
-          {
-            "product": 4,
-            "service": 5,
-            "overall": 4,
-            "dish": "",
-            "text": "",
-            "at": ""
-          },
-          {
-            "product": 5,
-            "service": 5,
-            "overall": 5,
-            "dish": "",
-            "text": "",
-            "at": ""
+            "at": "2026-12-16"
           },
           {
             "product": 2,
@@ -791,7 +759,39 @@
             "overall": 4,
             "dish": "测试",
             "text": "",
-            "at": ""
+            "at": "2026-12-16"
+          },
+          {
+            "product": 3,
+            "service": null,
+            "overall": null,
+            "dish": "测试",
+            "text": "",
+            "at": "2026-11-20"
+          },
+          {
+            "product": 5,
+            "service": 5,
+            "overall": 5,
+            "dish": "",
+            "text": "",
+            "at": "2026-11-20"
+          },
+          {
+            "product": 5,
+            "service": 5,
+            "overall": 5,
+            "dish": "",
+            "text": "",
+            "at": "2026-11-20"
+          },
+          {
+            "product": 4,
+            "service": 5,
+            "overall": 4,
+            "dish": "",
+            "text": "",
+            "at": "2026-11-20"
           }
         ],
         "total_items": 6
@@ -799,7 +799,7 @@
     ]
   },
   "issues": {
-    "captured": "2026-12-26 14:04",
+    "captured": "2026-12-26 14:05",
     "total": 1,
     "by_status": {
       "待认领": 1,
