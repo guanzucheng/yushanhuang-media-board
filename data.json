@@ -1,10 +1,10 @@
 {
   "meta": {
     "brand": "豫膳煌",
-    "updated_at": "2026-12-25T18:30:04+08:00",
+    "updated_at": "2026-12-26T14:03:05+08:00",
     "source": "抖音生活服务·门店公开页 + 大众点评·商户公开页",
     "note": "门店与账号数据来自抖音公开页面（生活服务门店页 + 账号主页）；祥盛街店评分/人均/分项来自大众点评商户页（m.dianping.com/shop/H9q9ThyGpvSGIGwq），点评不公开评价条数，故该店好评/中差评留空；抓取时点见 updated_at。银河君庭店、荣校东路店暂停营业，暂未纳入",
-    "last_check_date": "2026-12-25"
+    "last_check_date": "2026-12-26"
   },
   "stores": [
     {
@@ -70,7 +70,7 @@
       "city": "郑州·郑东新区",
       "addr": "祥盛街金领时代34号楼1楼43-44号商铺",
       "rating": 3.9,
-      "price": 12,
+      "price": 11,
       "good": null,
       "bad": null,
       "latest": null,
@@ -82,7 +82,7 @@
         "shop_id": "891362648",
         "uuid": "H9q9ThyGpvSGIGwq",
         "url": "https://m.dianping.com/shopinfo/H9q9ThyGpvSGIGwq",
-        "captured": "2026-12-25",
+        "captured": "2026-12-26",
         "pics": 410,
         "biz": "休息中"
       },
@@ -541,8 +541,8 @@
       "name": "豫膳煌胡辣汤(恒大帝景店)专用号",
       "douyin_id": "32890598415",
       "sec_uid": "MS4wLjABAAAAu37_QDN6Mg8RLT7S6OMR6p7MfgeGNK8lhZ85Y8b6n8g",
-      "works": 72,
-      "likes": 495,
+      "works": 73,
+      "likes": 498,
       "following": 1,
       "tags": [],
       "verify": "商家认证账号",
@@ -557,8 +557,8 @@
       "name": "豫膳煌呼和浩特耕耘大厦店专用号",
       "douyin_id": "63183053656",
       "sec_uid": "MS4wLjABAAAApfttuWvkwm8-kfB5R4xDc_4qRwrUnMZHhOLFdzHQNDi4DM7Aq43kF1nT72v8WQFx",
-      "works": 122,
-      "likes": 2965,
+      "works": 124,
+      "likes": 2969,
       "following": 90,
       "tags": [],
       "verify": "商家认证账号",
@@ -576,7 +576,7 @@
       "douyin_id": "ysh111111888888",
       "sec_uid": "MS4wLjABAAAAbks3y8Vcu8Sx_p1lTrRfeM4sh0zEEz33wHyHMzRR74Y",
       "works": 93,
-      "likes": 628,
+      "likes": 631,
       "following": 20,
       "tags": [],
       "verify": "商家认证账号",
@@ -706,6 +706,119 @@
           "likes": 348
         }
       }
+    },
+    {
+      "date": "2026-12-26",
+      "at": "14:03",
+      "accounts": {
+        "brand": {
+          "works": 179,
+          "likes": 2055
+        },
+        "hengda": {
+          "works": 73,
+          "likes": 498
+        },
+        "gengyun": {
+          "works": 124,
+          "likes": 2969
+        },
+        "yanjiao": {
+          "works": 93,
+          "likes": 631
+        },
+        "fangzhi": {
+          "works": 38,
+          "likes": 348
+        }
+      }
     }
-  ]
+  ],
+  "private_reviews": {
+    "captured": "2026-12-26 14:03",
+    "sheets": [
+      {
+        "table": "豫膳煌（呼市店）",
+        "store": "呼市店",
+        "count": 6,
+        "avg_product": 4.0,
+        "avg_service": 4.8,
+        "bad": 2,
+        "items": [
+          {
+            "product": 3,
+            "service": null,
+            "overall": null,
+            "dish": "测试",
+            "text": "",
+            "at": ""
+          },
+          {
+            "product": 5,
+            "service": 5,
+            "overall": 5,
+            "dish": "",
+            "text": "",
+            "at": ""
+          },
+          {
+            "product": 5,
+            "service": 5,
+            "overall": 5,
+            "dish": "",
+            "text": "",
+            "at": ""
+          },
+          {
+            "product": 4,
+            "service": 5,
+            "overall": 4,
+            "dish": "",
+            "text": "",
+            "at": ""
+          },
+          {
+            "product": 5,
+            "service": 5,
+            "overall": 5,
+            "dish": "",
+            "text": "",
+            "at": ""
+          },
+          {
+            "product": 2,
+            "service": 4,
+            "overall": 4,
+            "dish": "测试",
+            "text": "",
+            "at": ""
+          }
+        ],
+        "total_items": 6
+      }
+    ]
+  },
+  "issues": {
+    "captured": "2026-12-26 14:03",
+    "total": 1,
+    "by_status": {
+      "待认领": 1,
+      "处理中": 0,
+      "待确认": 0,
+      "已闭环": 0
+    },
+    "items": [
+      {
+        "id": "Q-20260916-01",
+        "summary": "研究企微与抖音生活服务的对接方案",
+        "owner": "张总",
+        "status": "待认领",
+        "due": "2026-09-19",
+        "src": "豫膳煌运营小群",
+        "at": "2026-09-16",
+        "cat": "运营",
+        "late": true
+      }
+    ]
+  }
 }
