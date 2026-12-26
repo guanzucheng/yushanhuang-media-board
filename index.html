@@ -211,7 +211,7 @@
   .pr-avg{margin-left:auto;font-size:11.5px;color:var(--muted)}
   .pr-avg b{font-size:15px;color:var(--green);font-variant-numeric:tabular-nums}
   .pr-row{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px dashed var(--line)}
-  .pr-st{font-size:12.5px;letter-spacing:.04em;flex:none;color:var(--gold);padding-top:1px;min-width:66px}
+  .pr-st{font-size:13px;letter-spacing:.05em;flex:none;color:var(--gold);padding-top:1px;min-width:70px}
   .pr-dim{color:var(--dim);font-size:12px}
   .pr-st.low{color:var(--red)}
   .pr-body{flex:1;min-width:0;font-size:12.5px;line-height:1.5;color:var(--text)}
@@ -605,7 +605,7 @@ function renderPrivate(){
       if(i.dish) tags.push(`<span class="pr-tag">${i.dish}</span>`);
       if(i.at) tags.push(`<span class="pr-date">${i.at}</span>`);
       const txt = i.text || '';
-      const body = txt ? txt : '<span class="pr-dim">未填留言，仅星级评分</span>';
+      const body = txt || '';
       return `<div class="pr-row">
         <span class="pr-st ${low?'low':''}">${stars5(st)||'—'}</span>
         <div class="pr-body">${body}<div class="pr-meta">${tags.join('')}</div></div>
