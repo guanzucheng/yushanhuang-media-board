@@ -1,10 +1,10 @@
 {
   "meta": {
     "brand": "豫膳煌",
-    "updated_at": "2026-12-26T17:15:04+08:00",
+    "updated_at": "2026-12-27T17:13:56+08:00",
     "source": "抖音生活服务·门店公开页 + 大众点评·商户公开页",
     "note": "门店与账号数据来自抖音公开页面（生活服务门店页 + 账号主页）；祥盛街店评分/人均/分项来自大众点评商户页（m.dianping.com/shop/H9q9ThyGpvSGIGwq），点评不公开评价条数，故该店好评/中差评留空；抓取时点见 updated_at。银河君庭店、荣校东路店暂停营业，暂未纳入",
-    "last_check_date": "2026-12-26"
+    "last_check_date": "2026-12-27"
   },
   "stores": [
     {
@@ -82,7 +82,7 @@
         "shop_id": "891362648",
         "uuid": "H9q9ThyGpvSGIGwq",
         "url": "https://m.dianping.com/shopinfo/H9q9ThyGpvSGIGwq",
-        "captured": "2026-12-26",
+        "captured": "2026-12-27",
         "pics": 410,
         "biz": "休息中"
       },
@@ -523,7 +523,7 @@
       "douyin_id": "42854295917",
       "sec_uid": "MS4wLjABAAAAUki4ZFVRb1xRbqLtXbLKP6lakiDFgfJUXM8oQJO_y6E",
       "works": 179,
-      "likes": 2055,
+      "likes": 2057,
       "following": 10,
       "pin": 1,
       "note": "企业认证：河南豫福膳餐饮管理有限公司·粉丝700",
@@ -541,8 +541,8 @@
       "name": "豫膳煌胡辣汤(恒大帝景店)专用号",
       "douyin_id": "32890598415",
       "sec_uid": "MS4wLjABAAAAu37_QDN6Mg8RLT7S6OMR6p7MfgeGNK8lhZ85Y8b6n8g",
-      "works": 73,
-      "likes": 498,
+      "works": 74,
+      "likes": 499,
       "following": 1,
       "tags": [],
       "verify": "商家认证账号",
@@ -557,8 +557,8 @@
       "name": "豫膳煌呼和浩特耕耘大厦店专用号",
       "douyin_id": "63183053656",
       "sec_uid": "MS4wLjABAAAApfttuWvkwm8-kfB5R4xDc_4qRwrUnMZHhOLFdzHQNDi4DM7Aq43kF1nT72v8WQFx",
-      "works": 124,
-      "likes": 2970,
+      "works": 125,
+      "likes": 2976,
       "following": 90,
       "tags": [],
       "verify": "商家认证账号",
@@ -576,7 +576,7 @@
       "douyin_id": "ysh111111888888",
       "sec_uid": "MS4wLjABAAAAbks3y8Vcu8Sx_p1lTrRfeM4sh0zEEz33wHyHMzRR74Y",
       "works": 94,
-      "likes": 634,
+      "likes": 641,
       "following": 20,
       "tags": [],
       "verify": "商家认证账号",
@@ -592,7 +592,7 @@
       "douyin_id": "dyqkbv5cxqoh",
       "sec_uid": "MS4wLjABAAAAdQQlGYSTf-1-A97xl5-8yg_hHq-i2Wm-m7_Jz6HujKRRWs4Jq-bIJcWwNzJisPx8",
       "works": 38,
-      "likes": 348,
+      "likes": 351,
       "following": 1000,
       "tags": [],
       "verify": "商家认证账号",
@@ -732,10 +732,36 @@
           "likes": 348
         }
       }
+    },
+    {
+      "date": "2026-12-27",
+      "at": "17:13",
+      "accounts": {
+        "brand": {
+          "works": 179,
+          "likes": 2057
+        },
+        "hengda": {
+          "works": 74,
+          "likes": 499
+        },
+        "gengyun": {
+          "works": 125,
+          "likes": 2976
+        },
+        "yanjiao": {
+          "works": 94,
+          "likes": 641
+        },
+        "fangzhi": {
+          "works": 38,
+          "likes": 351
+        }
+      }
     }
   ],
   "private_reviews": {
-    "captured": "2026-12-26 17:15",
+    "captured": "2026-12-27 17:14",
     "sheets": [
       {
         "table": "豫膳煌（呼市店）",
