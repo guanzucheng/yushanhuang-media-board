@@ -1,7 +1,7 @@
 {
   "meta": {
     "brand": "豫膳煌",
-    "updated_at": "2027-01-02T17:00:06+08:00",
+    "updated_at": "2027-01-02T17:12:22+08:00",
     "source": "抖音生活服务·门店公开页 + 大众点评·商户公开页",
     "note": "门店与账号数据来自抖音公开页面（生活服务门店页 + 账号主页）；祥盛街店评分/人均/分项来自大众点评商户页（m.dianping.com/shop/H9q9ThyGpvSGIGwq），点评不公开评价条数，故该店好评/中差评留空；抓取时点见 updated_at。银河君庭店、荣校东路店暂停营业，暂未纳入",
     "last_check_date": "2027-01-02"
@@ -683,7 +683,7 @@
     },
     {
       "date": "2026-12-25",
-      "at": "18:10",
+      "at": "18:30",
       "accounts": {
         "brand": {
           "works": 179,
@@ -708,8 +708,164 @@
       }
     },
     {
+      "date": "2026-12-26",
+      "at": "17:15",
+      "accounts": {
+        "brand": {
+          "works": 179,
+          "likes": 2055
+        },
+        "hengda": {
+          "works": 73,
+          "likes": 498
+        },
+        "gengyun": {
+          "works": 124,
+          "likes": 2970
+        },
+        "yanjiao": {
+          "works": 94,
+          "likes": 634
+        },
+        "fangzhi": {
+          "works": 38,
+          "likes": 348
+        }
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "at": "17:15",
+      "accounts": {
+        "brand": {
+          "works": 179,
+          "likes": 2057
+        },
+        "hengda": {
+          "works": 74,
+          "likes": 499
+        },
+        "gengyun": {
+          "works": 125,
+          "likes": 2976
+        },
+        "yanjiao": {
+          "works": 94,
+          "likes": 641
+        },
+        "fangzhi": {
+          "works": 38,
+          "likes": 351
+        }
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "at": "17:45",
+      "accounts": {
+        "brand": {
+          "works": 180,
+          "likes": 2061
+        },
+        "hengda": {
+          "works": 74,
+          "likes": 499
+        },
+        "gengyun": {
+          "works": 126,
+          "likes": 2978
+        },
+        "yanjiao": {
+          "works": 95,
+          "likes": 644
+        },
+        "fangzhi": {
+          "works": 38,
+          "likes": 353
+        }
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "at": "17:30",
+      "accounts": {
+        "brand": {
+          "works": 180,
+          "likes": 2064
+        },
+        "hengda": {
+          "works": 75,
+          "likes": 500
+        },
+        "gengyun": {
+          "works": 126,
+          "likes": 2980
+        },
+        "yanjiao": {
+          "works": 95,
+          "likes": 645
+        },
+        "fangzhi": {
+          "works": 38,
+          "likes": 354
+        }
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "at": "17:30",
+      "accounts": {
+        "brand": {
+          "works": 180,
+          "likes": 2065
+        },
+        "hengda": {
+          "works": 76,
+          "likes": 500
+        },
+        "gengyun": {
+          "works": 126,
+          "likes": 2978
+        },
+        "yanjiao": {
+          "works": 94,
+          "likes": 637
+        },
+        "fangzhi": {
+          "works": 38,
+          "likes": 354
+        }
+      }
+    },
+    {
+      "date": "2026-12-31",
+      "at": "17:30",
+      "accounts": {
+        "brand": {
+          "works": 180,
+          "likes": 2065
+        },
+        "hengda": {
+          "works": 76,
+          "likes": 501
+        },
+        "gengyun": {
+          "works": 126,
+          "likes": 2978
+        },
+        "yanjiao": {
+          "works": 94,
+          "likes": 640
+        },
+        "fangzhi": {
+          "works": 38,
+          "likes": 354
+        }
+      }
+    },
+    {
       "date": "2027-01-02",
-      "at": "17:00",
+      "at": "17:12",
       "accounts": {
         "brand": {
           "works": 180,
@@ -733,5 +889,70 @@
         }
       }
     }
-  ]
+  ],
+  "private_reviews": {
+    "captured": "2027-01-02 17:12",
+    "sheets": [
+      {
+        "table": "豫膳煌门店评价表",
+        "sheet": "豫膳煌（呼市店）",
+        "store": "呼市店",
+        "count": 6,
+        "avg_product": 4.0,
+        "avg_service": 4.8,
+        "bad": 2,
+        "items": [
+          {
+            "product": 5,
+            "service": 5,
+            "overall": 5,
+            "dish": "",
+            "text": "",
+            "at": "2026-12-16"
+          },
+          {
+            "product": 2,
+            "service": 4,
+            "overall": 4,
+            "dish": "测试",
+            "text": "",
+            "at": "2026-12-16"
+          },
+          {
+            "product": 3,
+            "service": null,
+            "overall": null,
+            "dish": "测试",
+            "text": "",
+            "at": "2026-11-20"
+          },
+          {
+            "product": 5,
+            "service": 5,
+            "overall": 5,
+            "dish": "",
+            "text": "",
+            "at": "2026-11-20"
+          },
+          {
+            "product": 5,
+            "service": 5,
+            "overall": 5,
+            "dish": "",
+            "text": "",
+            "at": "2026-11-20"
+          },
+          {
+            "product": 4,
+            "service": 5,
+            "overall": 4,
+            "dish": "",
+            "text": "",
+            "at": "2026-11-20"
+          }
+        ],
+        "total_items": 6
+      }
+    ]
+  }
 }
